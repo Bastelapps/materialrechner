@@ -9,9 +9,35 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2563eb">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%232563eb'/%3E%3Ctext x='96' y='136' font-size='116' text-anchor='middle'%3E🧊%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%232563eb'/%3E%3Ctext x='96' y='136' font-size='116' text-anchor='middle'%3E🧊%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Materialrechner%22%2C%22short_name%22%3A%22Materialrechner%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23eaedf2%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%25232563eb%27%2F%253E%253Ctext%2520x%3D%2796%27%2520y%3D%27136%27%2520font-size%3D%27116%27%2520text-anchor%3D%27middle%27%253E%F0%9F%A7%8A%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<script>
+(function(){
+  function makePng(sz){
+    const c = document.createElement('canvas'); c.width = c.height = sz;
+    const x = c.getContext('2d');
+    x.fillStyle = '#2563eb'; x.beginPath(); x.roundRect(0, 0, sz, sz, sz*0.22); x.fill();
+    x.font = (sz*0.62) + 'px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('🧊', sz/2, sz*0.54);
+    return c.toDataURL('image/png');
+  }
+  const png192 = makePng(192), png512 = makePng(512);
+  ['icon', 'apple-touch-icon'].forEach(r => {
+    const l = document.createElement('link'); l.rel = r; l.href = png192; document.head.appendChild(l);
+  });
+  const m = {
+    name: "Materialrechner", short_name: "Materialrechner",
+    start_url: location.href, scope: location.href.replace(/index\.html$/, ''),
+    display: "standalone", background_color: "#eaedf2", theme_color: "#2563eb",
+    icons: [
+      { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  const ml = document.createElement('link'); ml.rel = 'manifest';
+  ml.href = URL.createObjectURL(new Blob([JSON.stringify(m)], {type: 'application/json'}));
+  document.head.appendChild(ml);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+})();
+</script>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { margin: 0; padding: 8px; background: #eaedf2; color: #000; display: flex; flex-direction: column; align-items: center; }
@@ -51,7 +77,7 @@
     <div class="row" style="margin-bottom:0"><div class="col"><button class="act" onclick="rechne()">✅ Berechnen</button></div><div class="col"><button class="act" onclick="allesWeg()">🗑️ Alles löschen</button></div></div>
   </div>
 </div>
-<div class="cap">⚖️ 100 % kostenlos – Alle Angaben ohne Gewähr (bitte vor Zuschnitt prüfen) | Läuft lokal ohne Server &amp; ohne API-Key.</div>
+<div class="cap">⚖️ 100 % kostenlos – Alle Angaben ohne Gewähr (bitte vor Zuschnitt prüfen) | Läuft 100 % offline &amp; ohne API-Key.</div>
 <script>
 let werte = { b:"", h:"", l:"", s:"", z3:"", ws3:"", pb:"", pl:"", ps:"", z2:"", ws2:"", wm2:"", ll:"", ls:"", z1:"", ws1:"", wl1:"" };
 let aktiv = "b", neu = true;
