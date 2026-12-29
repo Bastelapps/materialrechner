@@ -16,31 +16,32 @@ st.markdown("""
 :root {color-scheme: light !important;}
 header[data-testid="stHeader"], footer, div[data-testid="stToolbar"], div[data-testid="stDecoration"] {display: none !important;}
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {background-color: #eaedf2 !important; color: #000000 !important;}
-.block-container {max-width: 440px !important; padding: 0.2rem 0.35rem !important;}
-div[data-testid="stVerticalBlockBorderWrapper"] {background: #ffffff !important; border: 1.5px solid #94a3b8 !important; border-radius: 13px !important; padding: 0.35rem 0.45rem !important;}
-div[data-testid="stVerticalBlock"] {gap: 0.14rem !important;}
-div[data-testid="stHorizontalBlock"] {display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.3rem !important; margin: 0 !important;}
+.block-container {max-width: 440px !important; padding: 0.25rem 0.4rem !important;}
+div[data-testid="stVerticalBlockBorderWrapper"] {background: #ffffff !important; border: 1.5px solid #94a3b8 !important; border-radius: 14px !important; padding: 0.4rem 0.5rem !important;}
+div[data-testid="stVerticalBlock"] {gap: 0.18rem !important;}
+div[data-testid="stHorizontalBlock"] {display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.35rem !important; margin: 0 !important;}
 div[data-testid="stHorizontalBlock"] > div[data-testid="column"],
 div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {flex: 1 1 0% !important; min-width: 0 !important; width: auto !important;}
-div[data-testid="stSelectbox"], div[data-testid="stTextInput"] {margin-bottom: 0.1rem !important;}
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {min-height: 2.05rem !important; background: #f8fafc !important; border: 1.5px solid #94a3b8 !important; border-radius: 7px !important; padding: 0 0.4rem !important;}
-div[data-testid="stSelectbox"] div[data-baseweb="select"] * {font-weight: 800 !important; font-size: 0.98rem !important; color: #000000 !important;}
-div[data-testid="stTextInput"] label {min-height: 0 !important; margin: 0 0 0.05rem 0 !important; padding: 0 !important;}
-div[data-testid="stTextInput"] label p {font-weight: 700 !important; color: #0f172a !important; font-size: 0.82rem !important; line-height: 1.1 !important; white-space: nowrap !important;}
-div[data-testid="stTextInput"] div[data-baseweb="input"] {height: 2.05rem !important; min-height: 2.05rem !important;}
-div[data-testid="stTextInput"] input {font-size: 1.1rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; background: #f8fafc !important; border: 1.5px solid #94a3b8 !important; border-radius: 7px !important; padding: 0.12rem 0.45rem !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important;}
+div[data-testid="stSelectbox"], div[data-testid="stTextInput"] {margin-bottom: 0.14rem !important;}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {min-height: 2.3rem !important; background: #f8fafc !important; border: 1.5px solid #94a3b8 !important; border-radius: 8px !important; padding: 0 0.45rem !important;}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] * {font-weight: 800 !important; font-size: 1.06rem !important; color: #000000 !important;}
+div[data-testid="stTextInput"] label {min-height: 0 !important; margin: 0 0 0.08rem 0 !important; padding: 0 !important;}
+div[data-testid="stTextInput"] label p {font-weight: 700 !important; color: #0f172a !important; font-size: 0.9rem !important; line-height: 1.15 !important; white-space: nowrap !important;}
+div[data-testid="stTextInput"] div[data-baseweb="input"] {height: 2.3rem !important; min-height: 2.3rem !important;}
+div[data-testid="stTextInput"] input {font-size: 1.2rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; background: #f8fafc !important; border: 1.5px solid #94a3b8 !important; border-radius: 8px !important; padding: 0.15rem 0.5rem !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important;}
 div[data-testid="stTextInput"] input:focus {border-color: #2563eb !important; background: #eff6ff !important;}
-div.stButton > button {min-height: 2.15rem !important; height: 2.15rem !important; border-radius: 8px !important; border: 1.5px solid #64748b !important; background: #e2e8f0 !important; padding: 0 !important; margin: 0 !important;}
-div.stButton > button p {font-size: 1.15rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; color: #000000 !important; line-height: 1.1 !important;}
+div.stButton > button {min-height: 2.4rem !important; height: 2.4rem !important; border-radius: 9px !important; border: 1.5px solid #64748b !important; background: #e2e8f0 !important; padding: 0 !important; margin: 0 !important;}
+div.stButton > button p {font-size: 1.28rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; color: #000000 !important; line-height: 1.15 !important;}
 div.stButton > button:hover, div.stButton > button:active {background: #cbd5e1 !important; border-color: #334155 !important;}
-.zeile {padding: 0.5rem 0.65rem !important; border-radius: 8px !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; font-size: 0.98rem !important; line-height: 1.35 !important; color: #000000 !important; border: 1.5px solid #64748b !important; margin: 0.4rem 0 !important; display: block !important;}
-.z-grau1 {background: #e2e8f0 !important; margin-top: 0.5rem !important;}
+.zeile {padding: 0.55rem 0.7rem !important; border-radius: 9px !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; font-size: 1.06rem !important; line-height: 1.38 !important; color: #000000 !important; border: 1.5px solid #64748b !important; margin: 0.45rem 0 !important; display: block !important;}
+.z-grau1 {background: #e2e8f0 !important; margin-top: 0.55rem !important;}
 .z-weiss {background: #ffffff !important;}
-.z-grau2 {background: #cbd5e1 !important; margin-bottom: 0.5rem !important;}
-.tasten-rahmen {border-top: 1px solid #cbd5e1; padding-top: 0.22rem; margin-top: 0.08rem;}
-div[data-testid="stCaptionContainer"] p {font-size: 0.72rem !important; line-height: 1.15 !important; margin-top: 0.15rem !important;}
+.z-grau2 {background: #cbd5e1 !important; margin-bottom: 0.55rem !important;}
+.tasten-rahmen {border-top: 1px solid #cbd5e1; padding-top: 0.28rem; margin-top: 0.12rem;}
+div[data-testid="stCaptionContainer"] p {font-size: 0.76rem !important; line-height: 1.2 !important; margin-top: 0.2rem !important;}
 </style>
 """, unsafe_allow_html=True)
+
 
 components.html("""
 <script>
