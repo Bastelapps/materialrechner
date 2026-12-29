@@ -1,3 +1,4 @@
+
 import os, subprocess, sys
 from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
 import streamlit as st
@@ -15,27 +16,33 @@ st.markdown("""
 :root {color-scheme: light !important;}
 header[data-testid="stHeader"], footer, div[data-testid="stToolbar"], div[data-testid="stDecoration"] {display: none !important;}
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {background-color: #eaedf2 !important; color: #000000 !important;}
-.block-container {max-width: 440px !important; padding: 0.5rem 0.6rem !important;}
-div[data-testid="stVerticalBlockBorderWrapper"] {background: #ffffff !important; border: 1.5px solid #94a3b8 !important; border-radius: 14px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important; padding: 0.6rem !important;}
-div[data-testid="stVerticalBlock"] {gap: 0.4rem !important;}
-div[data-testid="stHorizontalBlock"] {display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.4rem !important;}
+.block-container {max-width: 440px !important; padding: 0.1rem 0.3rem !important;}
+div[data-testid="stVerticalBlockBorderWrapper"] {background: #ffffff !important; border: 1.5px solid #94a3b8 !important; border-radius: 12px !important; padding: 0.25rem 0.35rem !important;}
+div[data-testid="stVerticalBlock"] {gap: 0.08rem !important;}
+div[data-testid="stHorizontalBlock"] {display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.25rem !important; margin: 0 !important;}
 div[data-testid="stHorizontalBlock"] > div[data-testid="column"],
 div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {flex: 1 1 0% !important; min-width: 0 !important; width: auto !important;}
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {background: #f8fafc !important; border: 2px solid #94a3b8 !important; border-radius: 8px !important;}
-div[data-testid="stSelectbox"] div[data-baseweb="select"] * {font-weight: 800 !important; font-size: 1.02rem !important; color: #000000 !important;}
-div[data-testid="stTextInput"] label p {font-weight: 700 !important; color: #0f172a !important; font-size: 0.88rem !important; white-space: nowrap !important;}
-div[data-testid="stTextInput"] input {font-size: 1.15rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; background: #f8fafc !important; border: 2px solid #94a3b8 !important; border-radius: 8px !important; padding: 0.35rem 0.55rem !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important;}
+div[data-testid="stSelectbox"], div[data-testid="stTextInput"] {margin-bottom: 0.05rem !important;}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {min-height: 1.85rem !important; background: #f8fafc !important; border: 1.5px solid #94a3b8 !important; border-radius: 6px !important; padding: 0 0.35rem !important;}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] * {font-weight: 800 !important; font-size: 0.9rem !important; color: #000000 !important;}
+div[data-testid="stTextInput"] label {min-height: 0 !important; margin: 0 !important; padding: 0 !important;}
+div[data-testid="stTextInput"] label p {font-weight: 700 !important; color: #0f172a !important; font-size: 0.74rem !important; line-height: 1.0 !important; white-space: nowrap !important;}
+div[data-testid="stTextInput"] div[data-baseweb="input"] {height: 1.85rem !important; min-height: 1.85rem !important;}
+div[data-testid="stTextInput"] input {font-size: 1.0rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; background: #f8fafc !important; border: 1.5px solid #94a3b8 !important; border-radius: 6px !important; padding: 0.05rem 0.4rem !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important;}
 div[data-testid="stTextInput"] input:focus {border-color: #2563eb !important; background: #eff6ff !important;}
-div.stButton > button {min-height: 2.7rem !important; border-radius: 9px !important; border: 2px solid #64748b !important; background: #e2e8f0 !important; box-shadow: 0 2px 3px rgba(0,0,0,0.12) !important; padding: 0.2rem !important;}
-div.stButton > button p {font-size: 1.25rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; color: #000000 !important;}
+div.stButton > button {min-height: 1.95rem !important; height: 1.95rem !important; border-radius: 7px !important; border: 1.5px solid #64748b !important; background: #e2e8f0 !important; padding: 0 !important; margin: 0 !important;}
+div.stButton > button p {font-size: 1.05rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; color: #000000 !important; line-height: 1.0 !important;}
 div.stButton > button:hover, div.stButton > button:active {background: #cbd5e1 !important; border-color: #334155 !important;}
-.zeile {padding: 0.45rem 0.65rem; border-radius: 8px; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; font-size: 0.98rem !important; color: #000000 !important; border: 2px solid #64748b !important;}
-.z-grau1 {background: #e2e8f0 !important; margin-top: 0.3rem !important;}
+.zeile {padding: 0.45rem 0.6rem !important; border-radius: 8px !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; font-size: 0.92rem !important; line-height: 1.3 !important; color: #000000 !important; border: 1.5px solid #64748b !important; margin: 0.35rem 0 !important; display: block !important;}
+.z-grau1 {background: #e2e8f0 !important; margin-top: 0.45rem !important;}
 .z-weiss {background: #ffffff !important;}
-.z-grau2 {background: #cbd5e1 !important; margin-bottom: 0.65rem !important;}
-.tasten-rahmen {border-top: 1.5px solid #cbd5e1; padding-top: 0.45rem; margin-top: 0.2rem;}
+.z-grau2 {background: #cbd5e1 !important; margin-bottom: 0.45rem !important;}
+.tasten-rahmen {border-top: 1px solid #cbd5e1; padding-top: 0.15rem; margin-top: 0.05rem;}
+div[data-testid="stCaptionContainer"] p {font-size: 0.65rem !important; line-height: 1.1 !important; margin-top: 0.1rem !important;}
 </style>
 """, unsafe_allow_html=True)
+
+
 
 def zu_dec(txt):
     s = str(txt or "").strip().replace(",", ".")
@@ -178,6 +185,14 @@ doc.querySelectorAll('div[data-testid="stTextInput"] input').forEach(e => {
         e.addEventListener('focus', () => setTimeout(() => e.select(), 10));
     }
 });
+const iconSvg = "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='72' font-size='62' text-anchor='middle'>🧊</text></svg>";
+doc.querySelectorAll('link[rel*="icon"]').forEach(l => l.href = iconSvg);
+if (!doc.querySelector('link[rel="apple-touch-icon"]')) {
+    const link = doc.createElement('link');
+    link.rel = 'apple-touch-icon';
+    link.href = iconSvg;
+    doc.head.appendChild(link);
+}
 </script>
 """, height=0)
 
