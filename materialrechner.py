@@ -12,25 +12,28 @@ st.set_page_config(page_title="Materialrechner", page_icon="🧊", layout="cente
 
 st.markdown("""
 <style>
-header[data-testid="stHeader"], footer {display: none !important;}
-.stApp {background-color: #eaedf2 !important;}
-.block-container {max-width: 460px !important; padding: 0.6rem 0.8rem !important;}
-div[data-testid="stVerticalBlockBorderWrapper"] {background: #ffffff !important; border: 1.5px solid #94a3b8 !important; border-radius: 14px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important; padding: 0.65rem !important;}
-div[data-testid="stVerticalBlock"] {gap: 0.45rem !important;}
-div[data-testid="stHorizontalBlock"] {gap: 0.45rem !important;}
+:root {color-scheme: light !important;}
+header[data-testid="stHeader"], footer, div[data-testid="stToolbar"], div[data-testid="stDecoration"] {display: none !important;}
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {background-color: #eaedf2 !important; color: #000000 !important;}
+.block-container {max-width: 440px !important; padding: 0.5rem 0.6rem !important;}
+div[data-testid="stVerticalBlockBorderWrapper"] {background: #ffffff !important; border: 1.5px solid #94a3b8 !important; border-radius: 14px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important; padding: 0.6rem !important;}
+div[data-testid="stVerticalBlock"] {gap: 0.4rem !important;}
+div[data-testid="stHorizontalBlock"] {display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.4rem !important;}
+div[data-testid="stHorizontalBlock"] > div[data-testid="column"],
+div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {flex: 1 1 0% !important; min-width: 0 !important; width: auto !important;}
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {background: #f8fafc !important; border: 2px solid #94a3b8 !important; border-radius: 8px !important;}
-div[data-testid="stSelectbox"] div[data-baseweb="select"] * {font-weight: 800 !important; font-size: 1.08rem !important; color: #000000 !important;}
-div[data-testid="stTextInput"] label p {font-weight: 700 !important; color: #0f172a !important; font-size: 0.92rem !important;}
-div[data-testid="stTextInput"] input {font-size: 1.2rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; background: #f8fafc !important; border: 2px solid #94a3b8 !important; border-radius: 8px !important; padding: 0.4rem 0.6rem !important; color: #000000 !important;}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] * {font-weight: 800 !important; font-size: 1.02rem !important; color: #000000 !important;}
+div[data-testid="stTextInput"] label p {font-weight: 700 !important; color: #0f172a !important; font-size: 0.88rem !important; white-space: nowrap !important;}
+div[data-testid="stTextInput"] input {font-size: 1.15rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; background: #f8fafc !important; border: 2px solid #94a3b8 !important; border-radius: 8px !important; padding: 0.35rem 0.55rem !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important;}
 div[data-testid="stTextInput"] input:focus {border-color: #2563eb !important; background: #eff6ff !important;}
-div.stButton > button {min-height: 2.8rem !important; border-radius: 9px !important; border: 2px solid #64748b !important; background: #e2e8f0 !important; box-shadow: 0 2px 3px rgba(0,0,0,0.12) !important;}
-div.stButton > button p {font-size: 1.3rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; color: #000000 !important;}
-div.stButton > button:hover {background: #cbd5e1 !important; border-color: #334155 !important;}
-.zeile {padding: 0.5rem 0.75rem; border-radius: 8px; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; font-size: 1.06rem !important; color: #000000 !important; border: 2px solid #64748b !important;}
-.z-grau1 {background: #e2e8f0; margin-top: 0.35rem !important;}
-.z-weiss {background: #ffffff;}
-.z-grau2 {background: #cbd5e1; margin-bottom: 0.75rem !important;}
-.tasten-rahmen {border-top: 1.5px solid #cbd5e1; padding-top: 0.5rem; margin-top: 0.25rem;}
+div.stButton > button {min-height: 2.7rem !important; border-radius: 9px !important; border: 2px solid #64748b !important; background: #e2e8f0 !important; box-shadow: 0 2px 3px rgba(0,0,0,0.12) !important; padding: 0.2rem !important;}
+div.stButton > button p {font-size: 1.25rem !important; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; color: #000000 !important;}
+div.stButton > button:hover, div.stButton > button:active {background: #cbd5e1 !important; border-color: #334155 !important;}
+.zeile {padding: 0.45rem 0.65rem; border-radius: 8px; font-weight: 800 !important; font-variant-numeric: tabular-nums !important; font-size: 0.98rem !important; color: #000000 !important; border: 2px solid #64748b !important;}
+.z-grau1 {background: #e2e8f0 !important; margin-top: 0.3rem !important;}
+.z-weiss {background: #ffffff !important;}
+.z-grau2 {background: #cbd5e1 !important; margin-bottom: 0.65rem !important;}
+.tasten-rahmen {border-top: 1.5px solid #cbd5e1; padding-top: 0.45rem; margin-top: 0.2rem;}
 </style>
 """, unsafe_allow_html=True)
 
