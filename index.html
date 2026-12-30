@@ -44,10 +44,11 @@
   html, body { background: #eaedf2; margin: 0; padding: 0; height: 100dvh; overflow: hidden; }
   body { padding: 6px; color: #000; display: flex; flex-direction: column; align-items: center; }
   .box { width: 100%; max-width: 480px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: clamp(8px, 1.4dvh, 14px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .row { display: flex; gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(6px, 1.1dvh, 10px); }
+  .top-area { display: flex; flex-direction: column; min-height: 0; flex-shrink: 1; }
+  .row { display: flex; gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(6px, 1.1dvh, 10px); align-items: flex-end; }
   .col { flex: 1; min-width: 0; }
-  select { width: 100%; height: clamp(38px, 6dvh, 52px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: clamp(15px, 2.3dvh, 19px); color: #000; }
-  label { display: block; font-weight: 700; font-size: clamp(12px, 1.8dvh, 15px); color: #0f172a; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  select { width: 100%; height: clamp(38px, 6dvh, 52px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: clamp(14.5px, 2.2dvh, 18.5px); color: #000; }
+  label { display: block; font-weight: 700; font-size: clamp(11.5px, 1.75dvh, 14.5px); color: #0f172a; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   input { width: 100%; height: clamp(38px, 6dvh, 52px); border-radius: 9px; padding: 0 8px; font-size: clamp(18px, 2.8dvh, 23px); font-weight: 800; color: #000; outline: none; }
   
   /* Sanfte Pastellfarben für Eingabefelder */
@@ -57,15 +58,29 @@
   input.gelb.aktiv { background: #fef08a; border-color: #a16207; box-shadow: 0 0 0 2px rgba(202,138,4,0.28); }
 
   /* Schöne helle Pastellfarben für Ergebniszeilen */
-  .zeile { padding: clamp(7px, 1.3dvh, 12px) 11px; border-radius: 9px; font-weight: 800; font-size: clamp(15px, 2.3dvh, 19px); line-height: 1.25; color: #000; margin: clamp(4px, 0.7dvh, 7px) 0; }
+  .zeile { padding: clamp(7px, 1.3dvh, 12px) 11px; border-radius: 9px; font-weight: 800; font-size: clamp(14.5px, 2.2dvh, 18.5px); line-height: 1.25; color: #000; margin: clamp(4px, 0.7dvh, 7px) 0; }
   .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; margin-top: clamp(5px, 0.9dvh, 9px); }
   .z-gelb { background: #fef9c3; border: 1.5px solid #ca8a04; }
   .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; margin-bottom: clamp(5px, 0.9dvh, 9px); }
 
-  /* Tastatur (füllt den restlichen Platz harmonisch mit aus) */
-  .pad { border-top: 1px solid #cbd5e1; padding-top: clamp(7px, 1.2dvh, 11px); margin-top: clamp(4px, 0.7dvh, 7px); display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-  .pad .row { gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(5px, 0.9dvh, 8px); flex: 1; }
-  button { width: 100%; height: 100%; min-height: 40px; border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(20px, 3.1dvh, 26px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
+  /* Paket-Stapler Spezial-Elemente */
+  .add-btn { width: 48px; flex: 0 0 48px; height: clamp(38px, 6dvh, 52px); background: #2563eb; color: #fff; border: 1.5px solid #1d4ed8; font-size: 22px; border-radius: 9px; padding: 0; }
+  .add-btn:active { background: #1d4ed8; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+  .tab { flex: 1; height: 34px; font-size: 13px; font-weight: 800; border-radius: 8px; border: 1.5px solid #94a3b8; background: #f1f5f9; color: #334155; }
+  .tab.aktiv { background: #dbeafe; border-color: #2563eb; color: #000; }
+  .scroll-box { max-height: clamp(110px, 21dvh, 185px); overflow-y: auto; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 5px; background: #f8fafc; margin-bottom: 6px; }
+  .item-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; padding: 5px 8px; margin-bottom: 4px; font-size: 14px; font-weight: 800; }
+  .del-x { width: 28px; height: 26px; min-height: 26px; font-size: 13px; background: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; border-radius: 6px; padding: 0; }
+  .lage-card { border-radius: 8px; padding: 6px 8px; margin-bottom: 5px; font-size: 13px; font-weight: 800; line-height: 1.3; color: #000; }
+  .lage-b { background: #dbeafe; border: 1.5px solid #2563eb; }
+  .lage-g { background: #dcfce7; border: 1.5px solid #16a34a; }
+  .lage-y { background: #fef9c3; border: 1.5px solid #ca8a04; }
+
+  /* Tastatur */
+  .pad { border-top: 1px solid #cbd5e1; padding-top: clamp(7px, 1.2dvh, 11px); margin-top: clamp(4px, 0.7dvh, 7px); display: flex; flex-direction: column; flex: 1; justify-content: space-between; min-height: 210px; }
+  .pad .row { gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(5px, 0.9dvh, 8px); flex: 1; align-items: stretch; }
+  button { width: 100%; height: 100%; min-height: 38px; border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(20px, 3.1dvh, 26px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
   button:active { background: #cbd5e1; }
   .act { font-size: clamp(15px, 2.3dvh, 19px); }
   .act-ok { background: #dcfce7; border-color: #16a34a; }
@@ -75,7 +90,7 @@
 </head>
 <body>
 <div class="box">
-  <div>
+  <div class="top-area">
     <div class="row">
       <div class="col">
         <select id="art" onchange="wechselArt()">
@@ -83,9 +98,11 @@
           <option value="m2">🟫 Quadratmeter (m²)</option>
           <option value="lfm">📏 Laufmeter (lfm)</option>
           <option value="pack">📦 Packmaß (Stk.)</option>
+          <option value="stapel">🚜 Paket-Stapler (~1000 mm)</option>
+          <option value="euro">🪵 Europalette &amp; Kartons</option>
         </select>
       </div>
-      <div class="col">
+      <div class="col" id="dirCol">
         <select id="dir" onchange="wechselDir()">
           <option value="vor">➡️ Vorwärts</option>
           <option value="rueck">⬅️ Rückwärts</option>
@@ -93,16 +110,19 @@
       </div>
     </div>
     <div id="felder"></div>
-    <div class="zeile z-blau" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
-    <div class="zeile z-gelb" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
-    <div class="zeile z-gruen" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
+    <div id="standardErgebnis">
+      <div class="zeile z-blau" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
+      <div class="zeile z-gelb" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
+      <div class="zeile z-gruen" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
+    </div>
+    <div id="stapelBereich" style="display:none"></div>
   </div>
   <div class="pad">
     <div class="row"><div class="col"><button onclick="tipp('7')">7</button></div><div class="col"><button onclick="tipp('8')">8</button></div><div class="col"><button onclick="tipp('9')">9</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp('4')">4</button></div><div class="col"><button onclick="tipp('5')">5</button></div><div class="col"><button onclick="tipp('6')">6</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp('1')">1</button></div><div class="col"><button onclick="tipp('2')">2</button></div><div class="col"><button onclick="tipp('3')">3</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp(',')">,</button></div><div class="col"><button onclick="tipp('0')">0</button></div><div class="col"><button onclick="tipp('del')">⌫</button></div></div>
-    <div class="row" style="margin-bottom:0"><div class="col"><button class="act act-ok" onclick="rechne()">✅ Berechnen</button></div><div class="col"><button class="act" onclick="allesWeg()">🗑️ Alles löschen</button></div></div>
+    <div class="row" style="margin-bottom:0"><div class="col"><button class="act act-ok" onclick="aktionOk()">✅ Berechnen</button></div><div class="col"><button class="act" onclick="allesWeg()">🗑️ Alles löschen</button></div></div>
   </div>
 </div>
 <div class="cap">⚖️ 100 % kostenlos &amp; lizenzfrei – Alle Angaben ohne Gewähr | Läuft 100 % offline.</div>
@@ -111,13 +131,65 @@ let werte = {
   b:"", h:"", l:"", s:"", z3:"", ws3:"",
   pb:"", pl:"", ps:"", z2:"", ws2:"",
   ll:"", ls:"", z1:"", ws1:"",
-  pkl:"", pkh:"", pks:"", wsp:""
+  pkl:"", pkh:"", pks:"", wsp:"",
+  sb:"", sh:"", ss:"",
+  eb:"", el:"", eh:"", emax:"", elief:""
 };
 let aktiv = "b", neu = true;
+let balkenListe = [];
+let stapelTab = "liste";
+let palTyp = "euro";
 
 function bauFelder() {
-  const art = document.getElementById("art").value, dir = document.getElementById("dir").value;
+  const art = document.getElementById("art").value;
+  const dirCol = document.getElementById("dirCol");
+  const stdErg = document.getElementById("standardErgebnis");
+  const stpBer = document.getElementById("stapelBereich");
+
+  if (art === "stapel") {
+    dirCol.innerHTML = `<select id="zielBreite" onchange="rechne()"><option value="1000">🎯 Richtwert: 1000 mm</option><option value="1100">🎯 Richtwert: 1100 mm</option><option value="900">🎯 Richtwert: 900 mm</option></select>`;
+    stdErg.style.display = "none";
+    stpBer.style.display = "block";
+    document.getElementById("felder").innerHTML = `
+      <div class="row">
+        <div class="col">${feld("1. Breite (mm)", "sb", "blau")}</div>
+        <div class="col">${feld("2. Höhe (mm)", "sh", "blau")}</div>
+        <div class="col">${feld("3. Stück", "ss", "blau")}</div>
+        <button class="add-btn" onclick="addBalken()">➕</button>
+      </div>`;
+    if (!["sb","sh","ss"].includes(aktiv)) aktiv = "sb";
+    renderStapel();
+    markiere();
+    return;
+  }
+
+  if (art === "euro") {
+    dirCol.innerHTML = `<select id="palSel" onchange="palTyp=this.value;rechne()"><option value="euro" ${palTyp==='euro'?'selected':''}>🇪🇺 Europal. (1200×800)</option><option value="ind" ${palTyp==='ind'?'selected':''}>🏭 Industrie (1200×1000)</option></select>`;
+    stdErg.style.display = "block";
+    stpBer.style.display = "none";
+    document.getElementById("felder").innerHTML = `
+      <div class="row">
+        <div class="col">${feld("1. Breite (mm)", "eb", "blau")}</div>
+        <div class="col">${feld("2. Länge (mm)", "el", "blau")}</div>
+        <div class="col">${feld("3. Höhe (mm)", "eh", "blau")}</div>
+      </div>
+      <div class="row">
+        <div class="col">${feld("4. Max. Höhe (mm)", "emax", "blau")}</div>
+        <div class="col">${feld("Lieferung (Stk.)", "elief", "gelb")}</div>
+      </div>`;
+    if (!["eb","el","eh","emax","elief"].includes(aktiv)) aktiv = "eb";
+    markiere(); rechne();
+    return;
+  }
+
+  // Standard 1–4 (Vorwärts / Rückwärts)
+  const curDir = document.getElementById("dir") ? document.getElementById("dir").value : "vor";
+  dirCol.innerHTML = `<select id="dir" onchange="wechselDir()"><option value="vor" ${curDir==='vor'?'selected':''}>➡️ Vorwärts</option><option value="rueck" ${curDir==='rueck'?'selected':''}>⬅️ Rückwärts</option></select>`;
+  stdErg.style.display = "block";
+  stpBer.style.display = "none";
+  const dir = document.getElementById("dir").value;
   let html = "";
+
   if (art === "m3") {
     const f4 = dir === "vor" ? feld("4. Stückzahl", "s", "blau") : feld("4. Gegebene m³", "z3", "blau");
     html = `<div class="row">
@@ -186,30 +258,194 @@ function tipp(t) {
   }
   const el = document.getElementById("in_" + aktiv);
   if (el) el.value = werte[aktiv];
-  rechne();
+  if (document.getElementById("art").value !== "stapel") rechne();
 }
 function wechselArt() { neu = true; bauFelder(); }
 function wechselDir() { ["s","z3","ws3","ps","z2","ws2","ls","z1","ws1","pkh","pks","wsp"].forEach(k => werte[k]=""); neu = true; bauFelder(); }
-function allesWeg() { Object.keys(werte).forEach(k => werte[k]=""); neu = true; bauFelder(); }
+function allesWeg() {
+  Object.keys(werte).forEach(k => werte[k]="");
+  balkenListe = [];
+  stapelTab = "liste";
+  neu = true;
+  bauFelder();
+}
+function aktionOk() {
+  if (document.getElementById("art").value === "stapel") {
+    if (num("sb") > 0 && num("sh") > 0 && num("ss") > 0) addBalken();
+    stapelTab = "plan";
+    renderStapel();
+  } else {
+    rechne();
+  }
+}
 function num(k) { const v = parseFloat((werte[k]||"").replace(",", ".")); return isNaN(v) || v < 0 ? 0 : v; }
-
 function rund3(n) { return Math.round((n + Number.EPSILON) * 1000) / 1000; }
 function rund0(n) { return Math.round(n + Number.EPSILON); }
 function fDe(n) { return rund3(n).toLocaleString("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
 function fStk(n) { return rund0(n).toLocaleString("de-DE"); }
+<script>
+function addBalken() {
+  const b = rund0(num("sb")), h = rund0(num("sh")), s = rund0(num("ss"));
+  if (b <= 0 || h <= 0 || s <= 0) return;
+  const ex = balkenListe.find(x => x.b === b && x.h === h);
+  if (ex) ex.s += s;
+  else balkenListe.push({ b, h, s });
+  werte.sb = ""; werte.sh = ""; werte.ss = "";
+  aktiv = "sb"; neu = true;
+  bauFelder();
+}
+
+function delBalken(idx) {
+  balkenListe.splice(idx, 1);
+  renderStapel();
+}
+
+function baueLagenPlan() {
+  const ziel = document.getElementById("zielBreite") ? parseInt(document.getElementById("zielBreite").value) : 1000;
+  const maxBreite = ziel + 150;
+  let pool = [];
+  balkenListe.forEach(item => {
+    for (let i = 0; i < item.s; i++) pool.push({ b: item.b, h: item.h });
+  });
+  if (pool.length === 0) return { lagen: [], rest: [] };
+
+  // Nach Höhe gruppieren (gleiche Höhen zuerst zusammenfassen)
+  let hoehenMap = {};
+  pool.forEach(p => { if (!hoehenMap[p.h]) hoehenMap[p.h] = []; hoehenMap[p.h].push(p); });
+  let lagen = [];
+  let reste = [];
+
+  Object.keys(hoehenMap).map(Number).sort((a,b) => b - a).forEach(h => {
+    let arr = hoehenMap[h].sort((a,b) => b.b - a.b);
+    while (arr.length > 0) {
+      let curB = 0, used = [], nextArr = [];
+      for (let i = 0; i < arr.length; i++) {
+        if (curB + arr[i].b <= ziel) { curB += arr[i].b; used.push(arr[i]); }
+        else if (curB < ziel - 120 && curB + arr[i].b <= maxBreite) { curB += arr[i].b; used.push(arr[i]); }
+        else { nextArr.push(arr[i]); }
+      }
+      if (used.length > 0 && curB >= ziel - 150) {
+        lagen.push({ items: used, breite: curB, hoehe: h, typ: "glatt" });
+        arr = nextArr;
+      } else {
+        reste.push(...used, ...nextArr);
+        break;
+      }
+    }
+  });
+
+  // Gemischte Reste zu Lagen kombinieren (Links & Rechts gleiche Höhe prüfen)
+  reste.sort((a,b) => b.h - a.h || b.b - a.b);
+  while (reste.length > 0) {
+    let curB = 0, used = [], nextR = [];
+    for (let i = 0; i < reste.length; i++) {
+      if (curB + reste[i].b <= ziel) { curB += reste[i].b; used.push(reste[i]); }
+      else if (curB < ziel - 120 && curB + reste[i].b <= maxBreite) { curB += reste[i].b; used.push(reste[i]); }
+      else { nextR.push(reste[i]); }
+    }
+    if (used.length > 0 && (curB >= ziel - 180 || nextR.length === 0)) {
+      used.sort((a,b) => b.h - a.h);
+      let links = used[0], rechts = used.length > 1 ? used[1] : used[0];
+      let mitte = used.slice(2);
+      lagen.push({ items: used, breite: curB, links, rechts, mitte, typ: "gemischt" });
+      reste = nextR;
+    } else {
+      reste.push(...used);
+      break;
+    }
+  }
+  return { lagen, rest: reste };
+}
+
+function fassGruppe(arr) {
+  let m = {};
+  arr.forEach(x => { const k = `${x.b}×${x.h}`; m[k] = (m[k]||0) + 1; });
+  return Object.entries(m).map(([k,v]) => `${v}× ${k}`).join(" + ");
+}
+
+function renderStapel() {
+  const stpBer = document.getElementById("stapelBereich");
+  const gesStk = balkenListe.reduce((a,b) => a + b.s, 0);
+  const plan = baueLagenPlan();
+  let html = `<div class="tabs">
+    <button class="tab ${stapelTab==='liste'?'aktiv':''}" onclick="stapelTab='liste';renderStapel()">📋 Balkenliste (${gesStk} Stk.)</button>
+    <button class="tab ${stapelTab==='plan'?'aktiv':''}" onclick="stapelTab='plan';renderStapel()">📦 Lagen-Plan (${plan.lagen.length})</button>
+  </div><div class="scroll-box">`;
+
+  if (stapelTab === "liste") {
+    if (balkenListe.length === 0) {
+      html += `<div style="text-align:center;color:#64748b;font-size:13px;padding:12px;">Breite, Höhe &amp; Stück eingeben und <b>➕</b> drücken.</div>`;
+    } else {
+      balkenListe.forEach((it, idx) => {
+        html += `<div class="item-row"><span>${idx+1}. ${it.b} × ${it.h} mm — <b>${it.s} Stk.</b></span><button class="del-x" onclick="delBalken(${idx})">❌</button></div>`;
+      });
+    }
+  } else {
+    if (plan.lagen.length === 0 && plan.rest.length === 0) {
+      html += `<div style="text-align:center;color:#64748b;font-size:13px;padding:12px;">Noch keine Balken eingegeben.</div>`;
+    } else {
+      plan.lagen.forEach((lg, i) => {
+        const istOben = (i === plan.lagen.length - 1);
+        const pos = i === 0 ? "unten" : (istOben ? "oben" : "Mitte");
+        if (lg.typ === "glatt") {
+          html += `<div class="lage-card ${istOben?'lage-g':'lage-b'}">${i+1}. Lage (${pos} | ${lg.breite} mm breit):<br>${fassGruppe(lg.items)} (Höhe ${lg.hoehe} mm – glatt)</div>`;
+        } else {
+          const diff = Math.abs(lg.links.h - lg.rechts.h);
+          const mTxt = lg.mitte.length > 0 ? ` | Mitte: ${fassGruppe(lg.mitte)}` : "";
+          const auflage = diff === 0 ? `Außen ${lg.links.h} mm waagerecht` : `Außen ${lg.links.h} / ${lg.rechts.h} mm (${diff} mm Diff.)`;
+          html += `<div class="lage-card ${istOben?'lage-g':'lage-b'}">${i+1}. Lage (${pos} | ${lg.breite} mm breit):<br>Links: 1× ${lg.links.b}×${lg.links.h}${mTxt} | Rechts: 1× ${lg.rechts.b}×${lg.rechts.h}<br><i>(${auflage})</i></div>`;
+        }
+      });
+      if (plan.rest.length > 0) {
+        html += `<div class="lage-card lage-y">Rest übrig (${plan.rest.length} Stk.): ${fassGruppe(plan.rest)}</div>`;
+      }
+    }
+  }
+  html += `</div>`;
+  stpBer.innerHTML = html;
+}
 
 function rechne() {
-  const art = document.getElementById("art").value, dir = document.getElementById("dir").value;
+  const art = document.getElementById("art").value;
+  if (art === "stapel") { renderStapel(); return; }
+
+  if (art === "euro") {
+    const pB = palTyp === "euro" ? 800 : 1000;
+    const pL = 1200;
+    const palH = 144;
+    const kb = num("eb"), kl = num("el"), kh = num("eh"), maxH = num("emax"), lief = num("elief");
+    let proLage = 0, ausr = "";
+    if (kb > 0 && kl > 0) {
+      const opt1 = Math.floor(pL / kl) * Math.floor(pB / kb);
+      const opt2 = Math.floor(pL / kb) * Math.floor(pB / kl);
+      if (opt1 >= opt2) { proLage = opt1; ausr = "längs"; }
+      else { proLage = opt2; ausr = "quer"; }
+    }
+    const nutzH = Math.max(0, maxH - palH);
+    const lagen = (kh > 0 && nutzH > 0) ? Math.floor(nutzH / kh) : 0;
+    const gesH = lagen > 0 ? (lagen * kh + palH) : 0;
+    const proPal = proLage * lagen;
+
+    document.getElementById("z1").innerText = `Pro Lage: ${fStk(proLage)} Kartons (${ausr || "–"}) | ${fStk(proPal)} Stk./Pal.`;
+    document.getElementById("z2").innerText = `Stapelhöhe: ${fStk(lagen)} Lagen = ${fStk(gesH)} mm (inkl. 144 mm Pal.)`;
+    if (lief > 0 && proPal > 0) {
+      const benPal = Math.ceil(lief / proPal);
+      const volle = Math.floor(lief / proPal);
+      const restStk = rund0(lief - (volle * proPal));
+      const det = restStk > 0 ? `${volle} volle + 1 mit ${fStk(restStk)} Stk.` : `${volle} volle Paletten`;
+      document.getElementById("z3").innerText = `Palettenbedarf: ${fStk(benPal)} Paletten (${det})`;
+    } else {
+      document.getElementById("z3").innerText = `Gesamt 1 Palette: ${fStk(proPal)} Kartons`;
+    }
+    return;
+  }
+
+  const dir = document.getElementById("dir").value;
   if (art === "pack") {
     const lage = num("pkl");
     let lagen = 0, ges = 0;
-    if (dir === "vor") {
-      lagen = num("pkh");
-      ges = lage * lagen;
-    } else {
-      ges = num("pks");
-      lagen = lage > 0 ? ges / lage : 0;
-    }
+    if (dir === "vor") { lagen = num("pkh"); ges = lage * lagen; }
+    else { ges = num("pks"); lagen = lage > 0 ? ges / lage : 0; }
     const weg = num("wsp");
     const rest = Math.max(0, ges - weg);
     document.getElementById("z1").innerText = `Gesamt: ${fStk(ges)} Stk. | ${fDe(lagen)} Lagen (à ${fStk(lage)} Stk.)`;
