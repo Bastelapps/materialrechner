@@ -42,13 +42,13 @@
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   html, body { background: #eaedf2; margin: 0; padding: 0; height: 100dvh; overflow: hidden; }
-  body { padding: clamp(4px, 1dvh, 8px); color: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .box { width: 100%; max-width: 460px; max-height: 100%; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: clamp(7px, 1.3dvh, 11px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .row { display: flex; gap: clamp(5px, 0.9dvh, 7px); margin-bottom: clamp(5px, 0.9dvh, 8px); }
+  body { padding: 6px; color: #000; display: flex; flex-direction: column; align-items: center; }
+  .box { width: 100%; max-width: 480px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: clamp(8px, 1.4dvh, 14px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .row { display: flex; gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(6px, 1.1dvh, 10px); }
   .col { flex: 1; min-width: 0; }
-  select { width: 100%; height: clamp(38px, 5.5dvh, 45px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: clamp(15px, 2.2dvh, 17.5px); color: #000; }
-  label { display: block; font-weight: 700; font-size: clamp(12px, 1.75dvh, 14px); color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  input { width: 100%; height: clamp(38px, 5.5dvh, 45px); border-radius: 9px; padding: 0 8px; font-size: clamp(17.5px, 2.6dvh, 20.5px); font-weight: 800; color: #000; outline: none; }
+  select { width: 100%; height: clamp(38px, 6dvh, 52px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: clamp(15px, 2.3dvh, 19px); color: #000; }
+  label { display: block; font-weight: 700; font-size: clamp(12px, 1.8dvh, 15px); color: #0f172a; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  input { width: 100%; height: clamp(38px, 6dvh, 52px); border-radius: 9px; padding: 0 8px; font-size: clamp(18px, 2.8dvh, 23px); font-weight: 800; color: #000; outline: none; }
   
   /* Sanfte Pastellfarben für Eingabefelder */
   input.blau { background: #eff6ff; border: 1.5px solid #3b82f6; }
@@ -57,20 +57,20 @@
   input.gelb.aktiv { background: #fef08a; border-color: #a16207; box-shadow: 0 0 0 2px rgba(202,138,4,0.28); }
 
   /* Schöne helle Pastellfarben für Ergebniszeilen */
-  .zeile { padding: clamp(7px, 1.2dvh, 10px) 11px; border-radius: 9px; font-weight: 800; font-size: clamp(15px, 2.2dvh, 17.5px); line-height: 1.25; color: #000; margin: clamp(3px, 0.6dvh, 6px) 0; }
-  .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; margin-top: clamp(4px, 0.8dvh, 7px); }
+  .zeile { padding: clamp(7px, 1.3dvh, 12px) 11px; border-radius: 9px; font-weight: 800; font-size: clamp(15px, 2.3dvh, 19px); line-height: 1.25; color: #000; margin: clamp(4px, 0.7dvh, 7px) 0; }
+  .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; margin-top: clamp(5px, 0.9dvh, 9px); }
   .z-gelb { background: #fef9c3; border: 1.5px solid #ca8a04; }
-  .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; margin-bottom: clamp(4px, 0.8dvh, 7px); }
+  .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; margin-bottom: clamp(5px, 0.9dvh, 9px); }
 
-  /* Tastatur */
-  .pad { border-top: 1px solid #cbd5e1; padding-top: clamp(6px, 1.1dvh, 9px); margin-top: clamp(3px, 0.6dvh, 6px); }
-  .pad .row { gap: clamp(6px, 0.9dvh, 8px); margin-bottom: clamp(5px, 0.9dvh, 8px); }
-  button { width: 100%; height: clamp(42px, 6.2dvh, 52px); border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(20px, 2.9dvh, 24px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
+  /* Tastatur (füllt den restlichen Platz harmonisch mit aus) */
+  .pad { border-top: 1px solid #cbd5e1; padding-top: clamp(7px, 1.2dvh, 11px); margin-top: clamp(4px, 0.7dvh, 7px); display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+  .pad .row { gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(5px, 0.9dvh, 8px); flex: 1; }
+  button { width: 100%; height: 100%; min-height: 40px; border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(20px, 3.1dvh, 26px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
   button:active { background: #cbd5e1; }
-  .act { font-size: clamp(15px, 2.2dvh, 18px); height: clamp(40px, 5.9dvh, 50px); }
+  .act { font-size: clamp(15px, 2.3dvh, 19px); }
   .act-ok { background: #dcfce7; border-color: #16a34a; }
   .act-ok:active { background: #bbf7d0; }
-  .cap { max-width: 460px; font-size: clamp(9.5px, 1.35dvh, 11px); color: #475569; text-align: center; margin-top: 5px; line-height: 1.2; flex-shrink: 0; }
+  .cap { max-width: 480px; font-size: clamp(9.5px, 1.35dvh, 11px); color: #475569; text-align: center; margin-top: 4px; line-height: 1.2; flex-shrink: 0; }
 </style>
 </head>
 <body>
