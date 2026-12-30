@@ -45,7 +45,6 @@
   body { padding: 6px; color: #000; display: flex; flex-direction: column; align-items: center; }
   .box { width: 100%; max-width: 480px; flex: 1; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: clamp(8px, 1.3dvh, 13px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
   
-  /* Oberer Bereich & Tastatur teilen sich den Platz gleichmäßig 1 : 1 */
   .top-area { flex: 1.05; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
   .row { display: flex; gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(5px, 0.9dvh, 9px); align-items: stretch; }
   .col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -53,20 +52,17 @@
   label { display: block; font-weight: 700; font-size: clamp(11.5px, 1.75dvh, 14.5px); color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   input { width: 100%; height: clamp(38px, 5.8dvh, 52px); border-radius: 9px; padding: 0 8px; font-size: clamp(18px, 2.8dvh, 23px); font-weight: 800; color: #000; outline: none; }
   
-  /* Sanfte Pastellfarben für Eingabefelder */
   input.blau { background: #eff6ff; border: 1.5px solid #3b82f6; }
   input.blau.aktiv { background: #dbeafe; border-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(37,99,235,0.28); }
   input.gelb { background: #fefce8; border: 1.5px solid #eab308; }
   input.gelb.aktiv { background: #fef08a; border-color: #a16207; box-shadow: 0 0 0 2px rgba(202,138,4,0.28); }
 
-  /* Schöne helle Pastellfarben für Ergebniszeilen */
   #standardErgebnis { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin: 2px 0; }
   .zeile { flex: 1; display: flex; align-items: center; padding: 4px 11px; border-radius: 9px; font-weight: 800; font-size: clamp(14.5px, 2.2dvh, 18.5px); line-height: 1.2; color: #000; margin: clamp(2px, 0.45dvh, 4px) 0; }
   .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; }
   .z-gelb { background: #fef9c3; border: 1.5px solid #ca8a04; }
   .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; }
 
-  /* Paket-Stapler Spezial-Elemente */
   .add-btn { width: 48px; flex: 0 0 48px; align-self: flex-end; height: clamp(38px, 5.8dvh, 52px); background: #2563eb; color: #fff; border: 1.5px solid #1d4ed8; font-size: 22px; border-radius: 9px; padding: 0; }
   .add-btn:active { background: #1d4ed8; }
   .tabs { display: flex; gap: 6px; margin-bottom: 5px; }
@@ -80,7 +76,6 @@
   .lage-g { background: #dcfce7; border: 1.5px solid #16a34a; }
   .lage-y { background: #fef9c3; border: 1.5px solid #ca8a04; }
 
-  /* Tastatur (wächst genau im gleichen Verhältnis mit) */
   .pad { flex: 0.95; border-top: 1px solid #cbd5e1; padding-top: clamp(6px, 1dvh, 10px); margin-top: clamp(4px, 0.7dvh, 7px); display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
   .pad .row { gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(5px, 0.8dvh, 8px); flex: 1; }
   button { width: 100%; height: 100%; min-height: 36px; border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(20px, 3dvh, 25px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
@@ -152,7 +147,7 @@ function bauFelder() {
   if (art === "stapel") {
     dirCol.innerHTML = `<select id="zielBreite" onchange="rechne()"><option value="1000">🎯 Richtwert: 1000 mm</option><option value="1100">🎯 Richtwert: 1100 mm</option><option value="900">🎯 Richtwert: 900 mm</option></select>`;
     stdErg.style.display = "none";
-    stpBer.style.display = "block";
+    stpBer.style.display = "flex";
     document.getElementById("felder").innerHTML = `
       <div class="row">
         <div class="col">${feld("1. Breite (mm)", "sb", "blau")}</div>
@@ -168,7 +163,7 @@ function bauFelder() {
 
   if (art === "euro") {
     dirCol.innerHTML = `<select id="palSel" onchange="palTyp=this.value;rechne()"><option value="euro" ${palTyp==='euro'?'selected':''}>🇪🇺 Europal. (1200×800)</option><option value="ind" ${palTyp==='ind'?'selected':''}>🏭 Industrie (1200×1000)</option></select>`;
-    stdErg.style.display = "block";
+    stdErg.style.display = "flex";
     stpBer.style.display = "none";
     document.getElementById("felder").innerHTML = `
       <div class="row">
@@ -185,10 +180,9 @@ function bauFelder() {
     return;
   }
 
-  // Standard 1–4 (Vorwärts / Rückwärts)
   const curDir = document.getElementById("dir") ? document.getElementById("dir").value : "vor";
   dirCol.innerHTML = `<select id="dir" onchange="wechselDir()"><option value="vor" ${curDir==='vor'?'selected':''}>➡️ Vorwärts</option><option value="rueck" ${curDir==='rueck'?'selected':''}>⬅️ Rückwärts</option></select>`;
-  stdErg.style.display = "block";
+  stdErg.style.display = "flex";
   stpBer.style.display = "none";
   const dir = document.getElementById("dir").value;
   let html = "";
@@ -286,7 +280,6 @@ function rund3(n) { return Math.round((n + Number.EPSILON) * 1000) / 1000; }
 function rund0(n) { return Math.round(n + Number.EPSILON); }
 function fDe(n) { return rund3(n).toLocaleString("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
 function fStk(n) { return rund0(n).toLocaleString("de-DE"); }
-<script>
 function addBalken() {
   const b = rund0(num("sb")), h = rund0(num("sh")), s = rund0(num("ss"));
   if (b <= 0 || h <= 0 || s <= 0) return;
@@ -312,7 +305,6 @@ function baueLagenPlan() {
   });
   if (pool.length === 0) return { lagen: [], rest: [] };
 
-  // Nach Höhe gruppieren (gleiche Höhen zuerst zusammenfassen)
   let hoehenMap = {};
   pool.forEach(p => { if (!hoehenMap[p.h]) hoehenMap[p.h] = []; hoehenMap[p.h].push(p); });
   let lagen = [];
@@ -337,7 +329,6 @@ function baueLagenPlan() {
     }
   });
 
-  // Gemischte Reste zu Lagen kombinieren (Links & Rechts gleiche Höhe prüfen)
   reste.sort((a,b) => b.h - a.h || b.b - a.b);
   while (reste.length > 0) {
     let curB = 0, used = [], nextR = [];
