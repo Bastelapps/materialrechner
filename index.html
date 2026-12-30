@@ -42,13 +42,13 @@
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   html, body { background: #eaedf2; margin: 0; padding: 0; height: 100dvh; overflow: hidden; }
-  body { padding: clamp(4px, 1dvh, 8px); color: #000; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-  .box { width: 100%; max-width: 460px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: clamp(6px, 1.2dvh, 10px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); min-height: 0; }
-  .row { display: flex; gap: clamp(4px, 0.8dvh, 6px); margin-bottom: clamp(4px, 0.8dvh, 7px); }
+  body { padding: clamp(4px, 1dvh, 8px); color: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .box { width: 100%; max-width: 460px; max-height: 100%; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: clamp(7px, 1.3dvh, 11px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .row { display: flex; gap: clamp(5px, 0.9dvh, 7px); margin-bottom: clamp(5px, 0.9dvh, 8px); }
   .col { flex: 1; min-width: 0; }
-  select { width: 100%; height: clamp(34px, 5dvh, 42px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 6px; font-weight: 800; font-size: clamp(14px, 2.1dvh, 17px); color: #000; }
-  label { display: block; font-weight: 700; font-size: clamp(11px, 1.6dvh, 13.5px); color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  input { width: 100%; height: clamp(34px, 5dvh, 42px); border-radius: 9px; padding: 0 7px; font-size: clamp(16px, 2.4dvh, 19.5px); font-weight: 800; color: #000; outline: none; }
+  select { width: 100%; height: clamp(38px, 5.5dvh, 45px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: clamp(15px, 2.2dvh, 17.5px); color: #000; }
+  label { display: block; font-weight: 700; font-size: clamp(12px, 1.75dvh, 14px); color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  input { width: 100%; height: clamp(38px, 5.5dvh, 45px); border-radius: 9px; padding: 0 8px; font-size: clamp(17.5px, 2.6dvh, 20.5px); font-weight: 800; color: #000; outline: none; }
   
   /* Sanfte Pastellfarben für Eingabefelder */
   input.blau { background: #eff6ff; border: 1.5px solid #3b82f6; }
@@ -57,20 +57,20 @@
   input.gelb.aktiv { background: #fef08a; border-color: #a16207; box-shadow: 0 0 0 2px rgba(202,138,4,0.28); }
 
   /* Schöne helle Pastellfarben für Ergebniszeilen */
-  .zeile { padding: clamp(5px, 1dvh, 9px) 10px; border-radius: 9px; font-weight: 800; font-size: clamp(13.5px, 2dvh, 17px); line-height: 1.22; color: #000; margin: clamp(2px, 0.5dvh, 5px) 0; }
-  .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; }
+  .zeile { padding: clamp(7px, 1.2dvh, 10px) 11px; border-radius: 9px; font-weight: 800; font-size: clamp(15px, 2.2dvh, 17.5px); line-height: 1.25; color: #000; margin: clamp(3px, 0.6dvh, 6px) 0; }
+  .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; margin-top: clamp(4px, 0.8dvh, 7px); }
   .z-gelb { background: #fef9c3; border: 1.5px solid #ca8a04; }
-  .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; }
+  .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; margin-bottom: clamp(4px, 0.8dvh, 7px); }
 
-  /* Tastatur (skaliert automatisch auf jede Bildschirmhöhe) */
-  .pad { border-top: 1px solid #cbd5e1; padding-top: clamp(4px, 0.9dvh, 8px); margin-top: clamp(2px, 0.5dvh, 5px); display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-  .pad .row { gap: clamp(5px, 0.8dvh, 7px); margin-bottom: clamp(4px, 0.8dvh, 7px); flex: 1; }
-  button { width: 100%; height: 100%; min-height: clamp(38px, 6.2dvh, 56px); border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(19px, 2.8dvh, 24px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
+  /* Tastatur */
+  .pad { border-top: 1px solid #cbd5e1; padding-top: clamp(6px, 1.1dvh, 9px); margin-top: clamp(3px, 0.6dvh, 6px); }
+  .pad .row { gap: clamp(6px, 0.9dvh, 8px); margin-bottom: clamp(5px, 0.9dvh, 8px); }
+  button { width: 100%; height: clamp(42px, 6.2dvh, 52px); border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(20px, 2.9dvh, 24px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
   button:active { background: #cbd5e1; }
-  .act { font-size: clamp(14px, 2.1dvh, 18px); min-height: clamp(36px, 5.8dvh, 53px); }
+  .act { font-size: clamp(15px, 2.2dvh, 18px); height: clamp(40px, 5.9dvh, 50px); }
   .act-ok { background: #dcfce7; border-color: #16a34a; }
   .act-ok:active { background: #bbf7d0; }
-  .cap { max-width: 460px; font-size: clamp(9.5px, 1.3dvh, 11px); color: #475569; text-align: center; margin-top: 4px; line-height: 1.2; flex-shrink: 0; }
+  .cap { max-width: 460px; font-size: clamp(9.5px, 1.35dvh, 11px); color: #475569; text-align: center; margin-top: 5px; line-height: 1.2; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -105,11 +105,11 @@
     <div class="row" style="margin-bottom:0"><div class="col"><button class="act act-ok" onclick="rechne()">✅ Berechnen</button></div><div class="col"><button class="act" onclick="allesWeg()">🗑️ Alles löschen</button></div></div>
   </div>
 </div>
-<div class="cap">⚖️ 100 % kostenlos &amp; lizenzfrei – Alle Angaben ohne Gewähr (bitte vor Zuschnitt prüfen) | Läuft 100 % offline.</div>
+<div class="cap">⚖️ 100 % kostenlos &amp; lizenzfrei – Alle Angaben ohne Gewähr | Läuft 100 % offline.</div>
 <script>
 let werte = {
   b:"", h:"", l:"", s:"", z3:"", ws3:"",
-  pl:"", pb:"", ps:"", z2:"", ws2:"",
+  pb:"", pl:"", ps:"", z2:"", ws2:"",
   ll:"", ls:"", z1:"", ws1:"",
   pkl:"", pkh:"", pks:"", wsp:""
 };
@@ -133,14 +133,14 @@ function bauFelder() {
   } else if (art === "m2") {
     const f3 = dir === "vor" ? feld("3. Stückzahl", "ps", "blau") : feld("3. Gegebene m²", "z2", "blau");
     html = `<div class="row">
-              <div class="col">${feld("1. Länge (mm)", "pl", "blau")}</div>
-              <div class="col">${feld("2. Breite (mm)", "pb", "blau")}</div>
+              <div class="col">${feld("1. Breite (mm)", "pb", "blau")}</div>
+              <div class="col">${feld("2. Länge (mm)", "pl", "blau")}</div>
             </div>
             <div class="row">
               <div class="col">${f3}</div>
               <div class="col">${feld("Kommt weg: Stück", "ws2", "gelb")}</div>
             </div>`;
-    if (!["pl","pb","ps","z2","ws2"].includes(aktiv) || (dir==="vor" && aktiv==="z2") || (dir==="rueck" && aktiv==="ps")) aktiv = "pl";
+    if (!["pb","pl","ps","z2","ws2"].includes(aktiv) || (dir==="vor" && aktiv==="z2") || (dir==="rueck" && aktiv==="ps")) aktiv = "pb";
   } else if (art === "lfm") {
     const f2 = dir === "vor" ? feld("2. Stückzahl", "ls", "blau") : feld("2. Gegebene lfm", "z1", "blau");
     html = `<div class="row">
@@ -224,7 +224,7 @@ function rechne() {
     if (dir === "vor") { stk = num("s"); ges = e1 * stk; } else { ges = num("z3"); stk = e1 > 0 ? ges / e1 : 0; }
     wStk = num("ws3"); weg = e1 * wStk;
   } else if (art === "m2") {
-    e = "m²"; e1 = (num("pl")/1000) * (num("pb")/1000);
+    e = "m²"; e1 = (num("pb")/1000) * (num("pl")/1000);
     if (dir === "vor") { stk = num("ps"); ges = e1 * stk; } else { ges = num("z2"); stk = e1 > 0 ? ges / e1 : 0; }
     wStk = num("ws2"); weg = e1 * wStk;
   } else {
