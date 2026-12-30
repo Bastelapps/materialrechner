@@ -35,80 +35,125 @@
   const ml = document.createElement('link'); ml.rel = 'manifest';
   ml.href = URL.createObjectURL(new Blob([JSON.stringify(m)], {type: 'application/json'}));
   document.head.appendChild(ml);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
 </script>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; padding: 8px; background: #eaedf2; color: #000; display: flex; flex-direction: column; align-items: center; }
-  .box { width: 100%; max-width: 440px; background: #fff; border: 1.5px solid #94a3b8; border-radius: 14px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .row { display: flex; gap: 6px; margin-bottom: 6px; }
+  body { margin: 0; padding: 6px; background: #eaedf2; color: #000; display: flex; flex-direction: column; align-items: center; }
+  .box { width: 100%; max-width: 440px; background: #fff; border: 1.5px solid #94a3b8; border-radius: 14px; padding: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .row { display: flex; gap: 5px; margin-bottom: 5px; }
   .col { flex: 1; min-width: 0; }
-  select { width: 100%; height: 38px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 0 8px; font-weight: 800; font-size: 16px; color: #000; }
-  label { display: block; font-weight: 700; font-size: 13px; color: #0f172a; margin-bottom: 2px; white-space: nowrap; }
-  input { width: 100%; height: 38px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 0 8px; font-size: 18px; font-weight: 800; color: #000; outline: none; }
-  input.aktiv { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px rgba(37,99,235,0.2); }
-  .zeile { padding: 8px 10px; border-radius: 8px; font-weight: 800; font-size: 16px; line-height: 1.3; color: #000; border: 1.5px solid #64748b; margin: 6px 0; }
-  .g1 { background: #e2e8f0; margin-top: 8px; }
-  .w1 { background: #fff; }
-  .g2 { background: #cbd5e1; margin-bottom: 8px; }
+  select { width: 100%; height: 36px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 0 6px; font-weight: 800; font-size: 15px; color: #000; }
+  label { display: block; font-weight: 700; font-size: 12px; color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  input { width: 100%; height: 36px; border-radius: 8px; padding: 0 6px; font-size: 17px; font-weight: 800; color: #000; outline: none; }
+  input.blau { background: #eff6ff; border: 1.5px solid #3b82f6; }
+  input.blau.aktiv { background: #dbeafe; border-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(37,99,235,0.28); }
+  input.gelb { background: #fefce8; border: 1.5px solid #eab308; }
+  input.gelb.aktiv { background: #fef08a; border-color: #a16207; box-shadow: 0 0 0 2px rgba(202,138,4,0.28); }
+  .zeile { padding: 7px 9px; border-radius: 8px; font-weight: 800; font-size: 15px; line-height: 1.25; color: #000; margin: 4px 0; }
+  .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; margin-top: 6px; }
+  .z-gelb { background: #fef9c3; border: 1.5px solid #ca8a04; }
+  .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; margin-bottom: 6px; }
   .pad { border-top: 1px solid #cbd5e1; padding-top: 6px; margin-top: 4px; }
-  button { width: 100%; height: 42px; border-radius: 9px; border: 1.5px solid #64748b; background: #e2e8f0; font-size: 19px; font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
+  .pad .row { gap: 6px; margin-bottom: 6px; }
+  button { width: 100%; height: 48px; border-radius: 9px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: 21px; font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
   button:active { background: #cbd5e1; }
-  .act { font-size: 16px; }
-  .cap { max-width: 440px; font-size: 11px; color: #475569; text-align: center; margin-top: 6px; line-height: 1.25; }
+  .act { font-size: 16px; height: 46px; }
+  .act-ok { background: #dcfce7; border-color: #16a34a; }
+  .act-ok:active { background: #bbf7d0; }
+  .cap { max-width: 440px; font-size: 10.5px; color: #475569; text-align: center; margin-top: 5px; line-height: 1.25; }
 </style>
 </head>
 <body>
 <div class="box">
   <div class="row">
-    <div class="col"><select id="art" onchange="wechselArt()"><option value="m3">🧊 Kubikmeter (m³)</option><option value="m2">🟫 Quadratmeter (m²)</option><option value="lfm">📏 Laufmeter (lfm)</option></select></div>
-    <div class="col"><select id="dir" onchange="wechselDir()"><option value="vor">➡️ Vorwärts</option><option value="rueck">⬅️ Rückwärts</option></select></div>
+    <div class="col">
+      <select id="art" onchange="wechselArt()">
+        <option value="m3">🧊 Kubikmeter (m³)</option>
+        <option value="m2">🟫 Quadratmeter (m²)</option>
+        <option value="lfm">📏 Laufmeter (lfm)</option>
+        <option value="pack">📦 Packmaß (Stk.)</option>
+      </select>
+    </div>
+    <div class="col">
+      <select id="dir" onchange="wechselDir()">
+        <option value="vor">➡️ Vorwärts</option>
+        <option value="rueck">⬅️ Rückwärts</option>
+      </select>
+    </div>
   </div>
   <div id="felder"></div>
-  <div class="zeile g1" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
-  <div class="zeile w1" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
-  <div class="zeile g2" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
+  <div class="zeile z-blau" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
+  <div class="zeile z-gelb" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
+  <div class="zeile z-gruen" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
   <div class="pad">
     <div class="row"><div class="col"><button onclick="tipp('7')">7</button></div><div class="col"><button onclick="tipp('8')">8</button></div><div class="col"><button onclick="tipp('9')">9</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp('4')">4</button></div><div class="col"><button onclick="tipp('5')">5</button></div><div class="col"><button onclick="tipp('6')">6</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp('1')">1</button></div><div class="col"><button onclick="tipp('2')">2</button></div><div class="col"><button onclick="tipp('3')">3</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp(',')">,</button></div><div class="col"><button onclick="tipp('0')">0</button></div><div class="col"><button onclick="tipp('del')">⌫</button></div></div>
-    <div class="row" style="margin-bottom:0"><div class="col"><button class="act" onclick="rechne()">✅ Berechnen</button></div><div class="col"><button class="act" onclick="allesWeg()">🗑️ Alles löschen</button></div></div>
+    <div class="row" style="margin-bottom:0"><div class="col"><button class="act act-ok" onclick="rechne()">✅ Berechnen</button></div><div class="col"><button class="act" onclick="allesWeg()">🗑️ Alles löschen</button></div></div>
   </div>
 </div>
-<div class="cap">⚖️ 100 % kostenlos – Alle Angaben ohne Gewähr (bitte vor Zuschnitt prüfen) | Läuft 100 % offline &amp; ohne API-Key.</div>
+<div class="cap">⚖️ 100 % kostenlos &amp; lizenzfrei – Alle Angaben ohne Gewähr (bitte vor Zuschnitt prüfen) | Läuft 100 % offline.</div>
 <script>
-let werte = { b:"", h:"", l:"", s:"", z3:"", ws3:"", pb:"", pl:"", ps:"", z2:"", ws2:"", wm2:"", ll:"", ls:"", z1:"", ws1:"", wl1:"" };
-let aktiv = "b", neu = true;
+let werte = {
+  l:"", b:"", h:"", s:"", z3:"", ws3:"",
+  pl:"", pb:"", ps:"", z2:"", ws2:"",
+  ll:"", ls:"", z1:"", ws1:"",
+  pkl:"", pkh:"", pks:"", wsp:""
+};
+let aktiv = "l", neu = true;
 
 function bauFelder() {
   const art = document.getElementById("art").value, dir = document.getElementById("dir").value;
   let html = "";
   if (art === "m3") {
-    const f4 = dir === "vor" ? feld("4. Stückzahl", "s", "z. B. 10") : feld("4. Gegebene m³", "z3", "z. B. 1,500");
-    html = `<div class="row"><div class="col">${feld("1. Breite (mm)", "b", "z. B. 120")}</div><div class="col">${feld("2. Höhe (mm)", "h", "z. B. 160")}</div></div>
-            <div class="row"><div class="col">${feld("3. Länge (mm)", "l", "z. B. 4000")}</div><div class="col">${f4}</div></div>
-            <div class="row"><div class="col">${feld("Kommt weg: Stück", "ws3", "z. B. 2")}</div></div>`;
-    if (!["b","h","l","s","z3","ws3"].includes(aktiv) || (dir==="vor" && aktiv==="z3") || (dir==="rueck" && aktiv==="s")) aktiv = "b";
+    const f4 = dir === "vor" ? feld("4. Stückzahl", "s", "10", "blau") : feld("4. Gegebene m³", "z3", "1,500", "blau");
+    html = `<div class="row">
+              <div class="col">${feld("1. Länge (mm)", "l", "4000", "blau")}</div>
+              <div class="col">${feld("2. Breite (mm)", "b", "120", "blau")}</div>
+              <div class="col">${feld("3. Höhe (mm)", "h", "160", "blau")}</div>
+            </div>
+            <div class="row">
+              <div class="col">${f4}</div>
+              <div class="col">${feld("Kommt weg: Stück", "ws3", "2", "gelb")}</div>
+            </div>`;
+    if (!["l","b","h","s","z3","ws3"].includes(aktiv) || (dir==="vor" && aktiv==="z3") || (dir==="rueck" && aktiv==="s")) aktiv = "l";
   } else if (art === "m2") {
-    const f3 = dir === "vor" ? feld("3. Stückzahl", "ps", "z. B. 12") : feld("3. Gegebene m²", "z2", "z. B. 25,500");
-    html = `<div class="row"><div class="col">${feld("1. Breite (mm)", "pb", "z. B. 625")}</div><div class="col">${feld("2. Länge (mm)", "pl", "z. B. 2050")}</div></div>
-            <div class="row"><div class="col">${f3}</div></div>
-            <div class="row"><div class="col">${feld("Kommt weg: Stück", "ws2", "z. B. 3")}</div><div class="col">${feld("Oder m² weg", "wm2", "z. B. 2,500")}</div></div>`;
-    if (!["pb","pl","ps","z2","ws2","wm2"].includes(aktiv) || (dir==="vor" && aktiv==="z2") || (dir==="rueck" && aktiv==="ps")) aktiv = "pb";
+    const f3 = dir === "vor" ? feld("3. Stückzahl", "ps", "12", "blau") : feld("3. Gegebene m²", "z2", "25,500", "blau");
+    html = `<div class="row">
+              <div class="col">${feld("1. Länge (mm)", "pl", "2050", "blau")}</div>
+              <div class="col">${feld("2. Breite (mm)", "pb", "625", "blau")}</div>
+            </div>
+            <div class="row">
+              <div class="col">${f3}</div>
+              <div class="col">${feld("Kommt weg: Stück", "ws2", "3", "gelb")}</div>
+            </div>`;
+    if (!["pl","pb","ps","z2","ws2"].includes(aktiv) || (dir==="vor" && aktiv==="z2") || (dir==="rueck" && aktiv==="ps")) aktiv = "pl";
+  } else if (art === "lfm") {
+    const f2 = dir === "vor" ? feld("2. Stückzahl", "ls", "15", "blau") : feld("2. Gegebene lfm", "z1", "45,000", "blau");
+    html = `<div class="row">
+              <div class="col">${feld("1. Länge (mm)", "ll", "3000", "blau")}</div>
+              <div class="col">${f2}</div>
+              <div class="col">${feld("Weg: Stück", "ws1", "4", "gelb")}</div>
+            </div>`;
+    if (!["ll","ls","z1","ws1"].includes(aktiv) || (dir==="vor" && aktiv==="z1") || (dir==="rueck" && aktiv==="ls")) aktiv = "ll";
   } else {
-    const f2 = dir === "vor" ? feld("2. Stückzahl", "ls", "z. B. 15") : feld("2. Gegebene lfm", "z1", "z. B. 45,000");
-    html = `<div class="row"><div class="col">${feld("1. Einzellänge (mm)", "ll", "z. B. 3000")}</div><div class="col">${f2}</div></div>
-            <div class="row"><div class="col">${feld("Kommt weg: Stück", "ws1", "z. B. 4")}</div><div class="col">${feld("Oder lfm weg", "wl1", "z. B. 6,500")}</div></div>`;
-    if (!["ll","ls","z1","ws1","wl1"].includes(aktiv) || (dir==="vor" && aktiv==="z1") || (dir==="rueck" && aktiv==="ls")) aktiv = "ll";
+    const f2 = dir === "vor" ? feld("2. Lagen (Höhe)", "pkh", "10", "blau") : feld("2. Gegebene Stk.", "pks", "100", "blau");
+    html = `<div class="row">
+              <div class="col">${feld("1. Lage (Stk.)", "pkl", "10", "blau")}</div>
+              <div class="col">${f2}</div>
+              <div class="col">${feld("Weg: Stück", "wsp", "5", "gelb")}</div>
+            </div>`;
+    if (!["pkl","pkh","pks","wsp"].includes(aktiv) || (dir==="vor" && aktiv==="pks") || (dir==="rueck" && aktiv==="pkh")) aktiv = "pkl";
   }
   document.getElementById("felder").innerHTML = html;
   markiere(); rechne();
 }
 
-function feld(lbl, k, ph) {
-  return `<label>${lbl}</label><input id="in_${k}" value="${werte[k]}" placeholder="${ph}" readonly onclick="setzeAktiv('${k}')">`;
+function feld(lbl, k, ph, farbe) {
+  return `<label>${lbl}</label><input id="in_${k}" class="${farbe}" value="${werte[k]}" placeholder="${ph}" readonly onclick="setzeAktiv('${k}')">`;
 }
 function setzeAktiv(k) { aktiv = k; neu = true; markiere(); }
 function markiere() {
@@ -117,37 +162,67 @@ function markiere() {
   if (el) el.classList.add("aktiv");
 }
 function tipp(t) {
-  if (t === "del") { werte[aktiv] = werte[aktiv].slice(0, -1); neu = false; }
-  else if (neu) { werte[aktiv] = t; neu = false; }
-  else { werte[aktiv] += t; }
+  if (t === "del") {
+    werte[aktiv] = werte[aktiv].slice(0, -1);
+    neu = false;
+  } else if (t === ",") {
+    if (neu) { werte[aktiv] = "0,"; neu = false; }
+    else if (!werte[aktiv].includes(",")) { werte[aktiv] = (werte[aktiv] || "0") + ","; }
+  } else if (neu) {
+    werte[aktiv] = t;
+    neu = false;
+  } else {
+    if (werte[aktiv].length < 9) werte[aktiv] += t;
+  }
   const el = document.getElementById("in_" + aktiv);
   if (el) el.value = werte[aktiv];
   rechne();
 }
 function wechselArt() { neu = true; bauFelder(); }
-function wechselDir() { ["s","z3","ws3","ps","z2","ws2","wm2","ls","z1","ws1","wl1"].forEach(k => werte[k]=""); neu = true; bauFelder(); }
+function wechselDir() { ["s","z3","ws3","ps","z2","ws2","ls","z1","ws1","pkh","pks","wsp"].forEach(k => werte[k]=""); neu = true; bauFelder(); }
 function allesWeg() { Object.keys(werte).forEach(k => werte[k]=""); neu = true; bauFelder(); }
 function num(k) { const v = parseFloat((werte[k]||"").replace(",", ".")); return isNaN(v) || v < 0 ? 0 : v; }
-function fDe(n) { return n.toLocaleString("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
-function fStk(n) { return Math.round(n).toLocaleString("de-DE"); }
+
+function rund3(n) { return Math.round((n + Number.EPSILON) * 1000) / 1000; }
+function rund0(n) { return Math.round(n + Number.EPSILON); }
+function fDe(n) { return rund3(n).toLocaleString("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
+function fStk(n) { return rund0(n).toLocaleString("de-DE"); }
 
 function rechne() {
   const art = document.getElementById("art").value, dir = document.getElementById("dir").value;
+  if (art === "pack") {
+    const lage = num("pkl");
+    let lagen = 0, ges = 0;
+    if (dir === "vor") {
+      lagen = num("pkh");
+      ges = lage * lagen;
+    } else {
+      ges = num("pks");
+      lagen = lage > 0 ? ges / lage : 0;
+    }
+    const weg = num("wsp");
+    const rest = Math.max(0, ges - weg);
+    document.getElementById("z1").innerText = `Gesamt: ${fStk(ges)} Stk. | ${fDe(lagen)} Lagen (à ${fStk(lage)} Stk.)`;
+    document.getElementById("z2").innerText = `Kommt weg: − ${fStk(weg)} Stk.`;
+    document.getElementById("z3").innerText = `Rest: ${fStk(rest)} Stk.`;
+    return;
+  }
+
   let e = "m³", e1 = 0, ges = 0, stk = 0, weg = 0, wStk = 0;
   if (art === "m3") {
-    e1 = (num("b")/1000) * (num("h")/1000) * (num("l")/1000);
+    e1 = (num("l")/1000) * (num("b")/1000) * (num("h")/1000);
     if (dir === "vor") { stk = num("s"); ges = e1 * stk; } else { ges = num("z3"); stk = e1 > 0 ? ges / e1 : 0; }
     wStk = num("ws3"); weg = e1 * wStk;
   } else if (art === "m2") {
-    e = "m²"; e1 = (num("pb")/1000) * (num("pl")/1000);
+    e = "m²"; e1 = (num("pl")/1000) * (num("pb")/1000);
     if (dir === "vor") { stk = num("ps"); ges = e1 * stk; } else { ges = num("z2"); stk = e1 > 0 ? ges / e1 : 0; }
-    wStk = num("ws2"); const wm = num("wm2"); weg = wm > 0 ? wm : e1 * wStk; if (e1 > 0) wStk = weg / e1;
+    wStk = num("ws2"); weg = e1 * wStk;
   } else {
     e = "lfm"; e1 = num("ll")/1000;
     if (dir === "vor") { stk = num("ls"); ges = e1 * stk; } else { ges = num("z1"); stk = e1 > 0 ? ges / e1 : 0; }
-    wStk = num("ws1"); const wl = num("wl1"); weg = wl > 0 ? wl : e1 * wStk; if (e1 > 0) wStk = weg / e1;
+    wStk = num("ws1"); weg = e1 * wStk;
   }
-  const rest = Math.max(0, ges - weg), rStk = e1 > 0 ? rest / e1 : Math.max(0, stk - wStk);
+  const rest = Math.max(0, ges - weg), rStk = Math.max(0, stk - wStk);
   document.getElementById("z1").innerText = `Gesamt: ${fDe(ges)} ${e} | ${fStk(stk)} Stk. | 1 Stk: ${fDe(e1)} ${e}`;
   document.getElementById("z2").innerText = `Kommt weg: − ${fDe(weg)} ${e} | ${fStk(wStk)} Stk.`;
   document.getElementById("z3").innerText = `Rest: ${fDe(rest)} ${e} | ${fStk(rStk)} Stk.`;
