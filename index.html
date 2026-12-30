@@ -41,14 +41,14 @@
 </script>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  html, body { background: #eaedf2; margin: 0; padding: 0; }
-  body { padding: 8px; color: #000; display: flex; flex-direction: column; align-items: center; }
-  .box { width: 100%; max-width: 460px; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .row { display: flex; gap: 6px; margin-bottom: 7px; }
+  html, body { background: #eaedf2; margin: 0; padding: 0; height: 100dvh; overflow: hidden; }
+  body { padding: clamp(4px, 1dvh, 8px); color: #000; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .box { width: 100%; max-width: 460px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1.5px solid #94a3b8; border-radius: 15px; padding: clamp(6px, 1.2dvh, 10px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); min-height: 0; }
+  .row { display: flex; gap: clamp(4px, 0.8dvh, 6px); margin-bottom: clamp(4px, 0.8dvh, 7px); }
   .col { flex: 1; min-width: 0; }
-  select { width: 100%; height: 42px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: 17px; color: #000; }
-  label { display: block; font-weight: 700; font-size: 13.5px; color: #0f172a; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  input { width: 100%; height: 42px; border-radius: 9px; padding: 0 8px; font-size: 19.5px; font-weight: 800; color: #000; outline: none; }
+  select { width: 100%; height: clamp(34px, 5dvh, 42px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 6px; font-weight: 800; font-size: clamp(14px, 2.1dvh, 17px); color: #000; }
+  label { display: block; font-weight: 700; font-size: clamp(11px, 1.6dvh, 13.5px); color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  input { width: 100%; height: clamp(34px, 5dvh, 42px); border-radius: 9px; padding: 0 7px; font-size: clamp(16px, 2.4dvh, 19.5px); font-weight: 800; color: #000; outline: none; }
   
   /* Sanfte Pastellfarben für Eingabefelder */
   input.blau { background: #eff6ff; border: 1.5px solid #3b82f6; }
@@ -56,45 +56,47 @@
   input.gelb { background: #fefce8; border: 1.5px solid #eab308; }
   input.gelb.aktiv { background: #fef08a; border-color: #a16207; box-shadow: 0 0 0 2px rgba(202,138,4,0.28); }
 
-  /* Schöne helle Pastellfarben für Ergebniszeilen (+15 % größer) */
-  .zeile { padding: 9px 11px; border-radius: 9px; font-weight: 800; font-size: 17px; line-height: 1.28; color: #000; margin: 5px 0; }
-  .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; margin-top: 7px; }
+  /* Schöne helle Pastellfarben für Ergebniszeilen */
+  .zeile { padding: clamp(5px, 1dvh, 9px) 10px; border-radius: 9px; font-weight: 800; font-size: clamp(13.5px, 2dvh, 17px); line-height: 1.22; color: #000; margin: clamp(2px, 0.5dvh, 5px) 0; }
+  .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; }
   .z-gelb { background: #fef9c3; border: 1.5px solid #ca8a04; }
-  .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; margin-bottom: 7px; }
+  .z-gruen { background: #dcfce7; border: 1.5px solid #16a34a; }
 
-  /* Tastatur (+15 % größer) */
-  .pad { border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 5px; }
-  .pad .row { gap: 7px; margin-bottom: 7px; }
-  button { width: 100%; height: 55px; border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: 24px; font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
+  /* Tastatur (skaliert automatisch auf jede Bildschirmhöhe) */
+  .pad { border-top: 1px solid #cbd5e1; padding-top: clamp(4px, 0.9dvh, 8px); margin-top: clamp(2px, 0.5dvh, 5px); display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+  .pad .row { gap: clamp(5px, 0.8dvh, 7px); margin-bottom: clamp(4px, 0.8dvh, 7px); flex: 1; }
+  button { width: 100%; height: 100%; min-height: clamp(38px, 6.2dvh, 56px); border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(19px, 2.8dvh, 24px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
   button:active { background: #cbd5e1; }
-  .act { font-size: 18px; height: 53px; }
+  .act { font-size: clamp(14px, 2.1dvh, 18px); min-height: clamp(36px, 5.8dvh, 53px); }
   .act-ok { background: #dcfce7; border-color: #16a34a; }
   .act-ok:active { background: #bbf7d0; }
-  .cap { max-width: 460px; font-size: 11px; color: #475569; text-align: center; margin-top: 6px; line-height: 1.25; }
+  .cap { max-width: 460px; font-size: clamp(9.5px, 1.3dvh, 11px); color: #475569; text-align: center; margin-top: 4px; line-height: 1.2; flex-shrink: 0; }
 </style>
 </head>
 <body>
 <div class="box">
-  <div class="row">
-    <div class="col">
-      <select id="art" onchange="wechselArt()">
-        <option value="m3">🧊 Kubikmeter (m³)</option>
-        <option value="m2">🟫 Quadratmeter (m²)</option>
-        <option value="lfm">📏 Laufmeter (lfm)</option>
-        <option value="pack">📦 Packmaß (Stk.)</option>
-      </select>
+  <div>
+    <div class="row">
+      <div class="col">
+        <select id="art" onchange="wechselArt()">
+          <option value="m3">🧊 Kubikmeter (m³)</option>
+          <option value="m2">🟫 Quadratmeter (m²)</option>
+          <option value="lfm">📏 Laufmeter (lfm)</option>
+          <option value="pack">📦 Packmaß (Stk.)</option>
+        </select>
+      </div>
+      <div class="col">
+        <select id="dir" onchange="wechselDir()">
+          <option value="vor">➡️ Vorwärts</option>
+          <option value="rueck">⬅️ Rückwärts</option>
+        </select>
+      </div>
     </div>
-    <div class="col">
-      <select id="dir" onchange="wechselDir()">
-        <option value="vor">➡️ Vorwärts</option>
-        <option value="rueck">⬅️ Rückwärts</option>
-      </select>
-    </div>
+    <div id="felder"></div>
+    <div class="zeile z-blau" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
+    <div class="zeile z-gelb" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
+    <div class="zeile z-gruen" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
   </div>
-  <div id="felder"></div>
-  <div class="zeile z-blau" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
-  <div class="zeile z-gelb" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
-  <div class="zeile z-gruen" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
   <div class="pad">
     <div class="row"><div class="col"><button onclick="tipp('7')">7</button></div><div class="col"><button onclick="tipp('8')">8</button></div><div class="col"><button onclick="tipp('9')">9</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp('4')">4</button></div><div class="col"><button onclick="tipp('5')">5</button></div><div class="col"><button onclick="tipp('6')">6</button></div></div>
@@ -106,53 +108,53 @@
 <div class="cap">⚖️ 100 % kostenlos &amp; lizenzfrei – Alle Angaben ohne Gewähr (bitte vor Zuschnitt prüfen) | Läuft 100 % offline.</div>
 <script>
 let werte = {
-  l:"", b:"", h:"", s:"", z3:"", ws3:"",
+  b:"", h:"", l:"", s:"", z3:"", ws3:"",
   pl:"", pb:"", ps:"", z2:"", ws2:"",
   ll:"", ls:"", z1:"", ws1:"",
   pkl:"", pkh:"", pks:"", wsp:""
 };
-let aktiv = "l", neu = true;
+let aktiv = "b", neu = true;
 
 function bauFelder() {
   const art = document.getElementById("art").value, dir = document.getElementById("dir").value;
   let html = "";
   if (art === "m3") {
-    const f4 = dir === "vor" ? feld("4. Stückzahl", "s", "10", "blau") : feld("4. Gegebene m³", "z3", "1,500", "blau");
+    const f4 = dir === "vor" ? feld("4. Stückzahl", "s", "blau") : feld("4. Gegebene m³", "z3", "blau");
     html = `<div class="row">
-              <div class="col">${feld("1. Länge (mm)", "l", "4000", "blau")}</div>
-              <div class="col">${feld("2. Breite (mm)", "b", "120", "blau")}</div>
-              <div class="col">${feld("3. Höhe (mm)", "h", "160", "blau")}</div>
+              <div class="col">${feld("1. Breite (mm)", "b", "blau")}</div>
+              <div class="col">${feld("2. Höhe (mm)", "h", "blau")}</div>
+              <div class="col">${feld("3. Länge (mm)", "l", "blau")}</div>
             </div>
             <div class="row">
               <div class="col">${f4}</div>
-              <div class="col">${feld("Kommt weg: Stück", "ws3", "2", "gelb")}</div>
+              <div class="col">${feld("Kommt weg: Stück", "ws3", "gelb")}</div>
             </div>`;
-    if (!["l","b","h","s","z3","ws3"].includes(aktiv) || (dir==="vor" && aktiv==="z3") || (dir==="rueck" && aktiv==="s")) aktiv = "l";
+    if (!["b","h","l","s","z3","ws3"].includes(aktiv) || (dir==="vor" && aktiv==="z3") || (dir==="rueck" && aktiv==="s")) aktiv = "b";
   } else if (art === "m2") {
-    const f3 = dir === "vor" ? feld("3. Stückzahl", "ps", "12", "blau") : feld("3. Gegebene m²", "z2", "25,500", "blau");
+    const f3 = dir === "vor" ? feld("3. Stückzahl", "ps", "blau") : feld("3. Gegebene m²", "z2", "blau");
     html = `<div class="row">
-              <div class="col">${feld("1. Länge (mm)", "pl", "2050", "blau")}</div>
-              <div class="col">${feld("2. Breite (mm)", "pb", "625", "blau")}</div>
+              <div class="col">${feld("1. Länge (mm)", "pl", "blau")}</div>
+              <div class="col">${feld("2. Breite (mm)", "pb", "blau")}</div>
             </div>
             <div class="row">
               <div class="col">${f3}</div>
-              <div class="col">${feld("Kommt weg: Stück", "ws2", "3", "gelb")}</div>
+              <div class="col">${feld("Kommt weg: Stück", "ws2", "gelb")}</div>
             </div>`;
     if (!["pl","pb","ps","z2","ws2"].includes(aktiv) || (dir==="vor" && aktiv==="z2") || (dir==="rueck" && aktiv==="ps")) aktiv = "pl";
   } else if (art === "lfm") {
-    const f2 = dir === "vor" ? feld("2. Stückzahl", "ls", "15", "blau") : feld("2. Gegebene lfm", "z1", "45,000", "blau");
+    const f2 = dir === "vor" ? feld("2. Stückzahl", "ls", "blau") : feld("2. Gegebene lfm", "z1", "blau");
     html = `<div class="row">
-              <div class="col">${feld("1. Länge (mm)", "ll", "3000", "blau")}</div>
+              <div class="col">${feld("1. Länge (mm)", "ll", "blau")}</div>
               <div class="col">${f2}</div>
-              <div class="col">${feld("Weg: Stück", "ws1", "4", "gelb")}</div>
+              <div class="col">${feld("Weg: Stück", "ws1", "gelb")}</div>
             </div>`;
     if (!["ll","ls","z1","ws1"].includes(aktiv) || (dir==="vor" && aktiv==="z1") || (dir==="rueck" && aktiv==="ls")) aktiv = "ll";
   } else {
-    const f2 = dir === "vor" ? feld("2. Lagen (Höhe)", "pkh", "10", "blau") : feld("2. Gegebene Stk.", "pks", "100", "blau");
+    const f2 = dir === "vor" ? feld("2. Lagen (Höhe)", "pkh", "blau") : feld("2. Gegebene Stk.", "pks", "blau");
     html = `<div class="row">
-              <div class="col">${feld("1. Lage (Stk.)", "pkl", "10", "blau")}</div>
+              <div class="col">${feld("1. Lage (Stk.)", "pkl", "blau")}</div>
               <div class="col">${f2}</div>
-              <div class="col">${feld("Weg: Stück", "wsp", "5", "gelb")}</div>
+              <div class="col">${feld("Weg: Stück", "wsp", "gelb")}</div>
             </div>`;
     if (!["pkl","pkh","pks","wsp"].includes(aktiv) || (dir==="vor" && aktiv==="pks") || (dir==="rueck" && aktiv==="pkh")) aktiv = "pkl";
   }
@@ -160,8 +162,8 @@ function bauFelder() {
   markiere(); rechne();
 }
 
-function feld(lbl, k, ph, farbe) {
-  return `<label>${lbl}</label><input id="in_${k}" class="${farbe}" value="${werte[k]}" placeholder="${ph}" readonly onclick="setzeAktiv('${k}')">`;
+function feld(lbl, k, farbe) {
+  return `<label>${lbl}</label><input id="in_${k}" class="${farbe}" value="${werte[k]}" placeholder="0" readonly onclick="setzeAktiv('${k}')">`;
 }
 function setzeAktiv(k) { aktiv = k; neu = true; markiere(); }
 function markiere() {
@@ -218,7 +220,7 @@ function rechne() {
 
   let e = "m³", e1 = 0, ges = 0, stk = 0, weg = 0, wStk = 0;
   if (art === "m3") {
-    e1 = (num("l")/1000) * (num("b")/1000) * (num("h")/1000);
+    e1 = (num("b")/1000) * (num("h")/1000) * (num("l")/1000);
     if (dir === "vor") { stk = num("s"); ges = e1 * stk; } else { ges = num("z3"); stk = e1 > 0 ? ges / e1 : 0; }
     wStk = num("ws3"); weg = e1 * wStk;
   } else if (art === "m2") {
