@@ -136,6 +136,7 @@
           <option value="">📁 Archiv</option>
           <option value="anleitungen">📖 Anleitungen</option>
           <option value="qrcodes">📷 QR-Codes</option>
+<option value="rechner">🧮 Zur Berechnung</option>
         </select>
       </div>
     </div>
@@ -771,7 +772,7 @@ let aktiverArchTab = "";
 function wechselArchiv() {
   const sel = document.getElementById("archivSel");
   const val = sel.value;
-  if (!val) {
+  if (!val || val === "rechner") {
     schliesseArchiv();
     return;
   }
