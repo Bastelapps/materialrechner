@@ -47,13 +47,15 @@
   .top-area { flex: 1.05; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
   .row { display: flex; gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(5px, 0.9dvh, 9px); align-items: stretch; }
   .col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  select { width: 100%; height: clamp(38px, 5.8dvh, 52px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 8px; font-weight: 800; font-size: clamp(14.5px, 2.2dvh, 18.5px); color: #000; }
+  select { width: 100%; height: clamp(38px, 5.8dvh, 52px); background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 9px; padding: 0 5px; font-weight: 800; font-size: clamp(13px, 1.95dvh, 16.5px); color: #000; }
+  select.arch-aktiv { background: #dbeafe; border-color: #2563eb; }
   label { display: block; font-weight: 700; font-size: clamp(11.5px, 1.75dvh, 14.5px); color: #0f172a; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   input { width: 100%; height: clamp(38px, 5.8dvh, 52px); border-radius: 9px; padding: 0 8px; font-size: clamp(18px, 2.8dvh, 23px); font-weight: 800; color: #000; outline: none; }
   input.blau { background: #eff6ff; border: 1.5px solid #3b82f6; }
   input.blau.aktiv { background: #dbeafe; border-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(37,99,235,0.28); }
   input.gelb { background: #fefce8; border: 1.5px solid #eab308; }
   input.gelb.aktiv { background: #fef08a; border-color: #a16207; box-shadow: 0 0 0 2px rgba(202,138,4,0.28); }
+  #rechnerWrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
   #standardErgebnis { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin: 2px 0; }
   .zeile { flex: 1; display: flex; align-items: center; padding: 4px 11px; border-radius: 9px; font-weight: 800; font-size: clamp(14.5px, 2.2dvh, 18.5px); line-height: 1.2; color: #000; margin: clamp(2px, 0.45dvh, 4px) 0; }
   .z-blau { background: #dbeafe; border: 1.5px solid #2563eb; }
@@ -75,10 +77,38 @@
   .pad .row { gap: clamp(6px, 1dvh, 9px); margin-bottom: clamp(5px, 0.8dvh, 8px); flex: 1; }
   button { width: 100%; height: 100%; min-height: 36px; border-radius: 10px; border: 1.5px solid #64748b; background: #f1f5f9; font-size: clamp(20px, 3dvh, 25px); font-weight: 800; color: #000; cursor: pointer; touch-action: manipulation; }
   button:active { background: #cbd5e1; }
-  .act { font-size: clamp(15px, 2.2dvh, 18.5px); }
+  .act { font-size: clamp(13px, 1.95dvh, 16px); padding: 0 4px; }
   .act-nav { background: #dbeafe; border-color: #2563eb; font-size: clamp(18px, 2.7dvh, 22px); }
   .act-nav:active { background: #bfdbfe; }
   .cap { max-width: 480px; font-size: clamp(9.5px, 1.35dvh, 11px); color: #475569; text-align: center; margin-top: 4px; line-height: 1.2; flex-shrink: 0; }
+  #archivAnsicht { display: none; flex: 1; flex-direction: column; min-height: 0; }
+  .arch-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 5px 8px; background: #eff6ff; border: 1.5px solid #2563eb; border-radius: 9px; margin-bottom: 5px; flex-shrink: 0; }
+  .arch-title { font-weight: 800; font-size: clamp(14px, 2.1dvh, 17.5px); color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .arch-back { width: auto; min-height: 30px; height: 30px; padding: 0 9px; font-size: 12.5px; background: #fff; border: 1.5px solid #2563eb; border-radius: 7px; flex-shrink: 0; }
+  .arch-scroll { flex: 1; min-height: 0; overflow-y: auto; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 6px; background: #f8fafc; }
+  .toc-btn { width: 100%; min-height: 42px; height: auto; text-align: left; padding: 8px 10px; margin-bottom: 5px; background: #fff; border: 1.5px solid #94a3b8; border-radius: 9px; font-size: 14px; font-weight: 800; line-height: 1.25; display: flex; align-items: center; gap: 8px; }
+  .toc-btn:active { background: #dbeafe; border-color: #2563eb; }
+  .toc-nr { background: #2563eb; color: #fff; border-radius: 6px; padding: 2px 7px; font-size: 12.5px; flex-shrink: 0; }
+  .anl-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 9px 11px; font-size: 14.5px; line-height: 1.45; color: #0f172a; }
+  .anl-box ul { margin: 5px 0 0 0; padding-left: 19px; }
+  .anl-box li { margin-bottom: 5px; font-weight: 600; }
+  .anl-hinweis { background: #fef9c3; border: 1px solid #eab308; border-radius: 7px; padding: 6px 8px; margin-bottom: 7px; font-size: 13.5px; font-weight: 700; }
+  .ordner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .ordner-btn { min-height: 70px; height: auto; padding: 10px 6px; border-radius: 11px; font-size: 14.5px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; }
+  .ord-gelb { background: #fef9c3; border: 2px solid #ca8a04; }
+  .ord-gruen { background: #dcfce7; border: 2px solid #16a34a; }
+  .ord-weiss1 { background: #f8fafc; border: 2px solid #475569; }
+  .ord-weiss2 { background: #eff6ff; border: 2px solid #2563eb; }
+  .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .qr-item-btn { min-height: 50px; height: auto; padding: 7px 5px; background: #fff; border: 1.5px solid #64748b; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .qr-item-btn:active { background: #dbeafe; border-color: #2563eb; }
+  .qr-code-txt { font-size: 15.5px; font-weight: 900; color: #000; }
+  .qr-info-txt { font-size: 11px; font-weight: 600; color: #475569; margin-top: 2px; }
+  .qr-scan-view { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fff; border-radius: 10px; padding: 10px; min-height: 100%; }
+  .qr-scan-sub { font-size: 12.5px; font-weight: 700; color: #475569; margin-bottom: 2px; }
+  .qr-scan-main { font-size: 24px; font-weight: 900; color: #000; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .qr-canvas-wrap { background: #fff; padding: 12px; border: 2px solid #0f172a; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  #dmCanvas { width: min(50vw, 195px); height: min(50vw, 195px); image-rendering: pixelated; display: block; }
 </style>
 </head>
 <body>
@@ -91,8 +121,8 @@
           <option value="m2">🟫 Quadratmeter (m²)</option>
           <option value="lfm">📏 Laufmeter (lfm)</option>
           <option value="pack">🔢 Packmaß (Stk.)</option>
-          <option value="stapel">🧱 Paket-Stapler (~1000 mm)</option>
-          <option value="euro">📦 Europalette &amp; Kartons</option>
+          <option value="stapel">🧱 Paket-Stapler</option>
+          <option value="euro">📦 Europalette</option>
         </select>
       </div>
       <div class="col" id="dirCol">
@@ -101,31 +131,735 @@
           <option value="rueck">⬅️ Rückwärts</option>
         </select>
       </div>
+      <div class="col">
+        <select id="archivSel" onchange="wechselArchiv()">
+          <option value="">📁 Archiv</option>
+          <option value="anleitungen">📖 Anleitungen</option>
+          <option value="qrcodes">📷 QR-Codes</option>
+        </select>
+      </div>
     </div>
-    <div id="felder" style="flex-shrink:0"></div>
-    <div id="standardErgebnis">
-      <div class="zeile z-blau" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
-      <div class="zeile z-gelb" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
-      <div class="zeile z-gruen" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
+    <div id="rechnerWrap">
+      <div id="felder" style="flex-shrink:0"></div>
+      <div id="standardErgebnis">
+        <div class="zeile z-blau" id="z1">Gesamt: 0,000 m³ | 0 Stk. | 1 Stk: 0,000 m³</div>
+        <div class="zeile z-gelb" id="z2">Kommt weg: − 0,000 m³ | 0 Stk.</div>
+        <div class="zeile z-gruen" id="z3">Rest: 0,000 m³ | 0 Stk.</div>
+      </div>
+      <div id="stapelBereich" style="display:none; flex:1; flex-direction:column; min-height:0"></div>
     </div>
-    <div id="stapelBereich" style="display:none; flex:1; flex-direction:column; min-height:0"></div>
+    <div id="archivAnsicht"></div>
   </div>
-  <div class="pad">
+  <div class="pad" id="padBereich">
     <div class="row"><div class="col"><button onclick="tipp('7')">7</button></div><div class="col"><button onclick="tipp('8')">8</button></div><div class="col"><button onclick="tipp('9')">9</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp('4')">4</button></div><div class="col"><button onclick="tipp('5')">5</button></div><div class="col"><button onclick="tipp('6')">6</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp('1')">1</button></div><div class="col"><button onclick="tipp('2')">2</button></div><div class="col"><button onclick="tipp('3')">3</button></div></div>
     <div class="row"><div class="col"><button onclick="tipp(',')">,</button></div><div class="col"><button onclick="tipp('0')">0</button></div><div class="col"><button onclick="tipp('del')">⌫</button></div></div>
     <div class="row" style="margin-bottom:0">
-      <div class="col" style="flex:1; display:flex; flex-direction:row; gap:clamp(6px, 1dvh, 9px)">
-        <div class="col"><button class="act-nav" onclick="springFeld(-1)">⬅️</button></div>
-        <div class="col"><button class="act-nav" onclick="springFeld(1)">➡️</button></div>
-      </div>
-      <div class="col" style="flex:1"><button class="act" onclick="allesWeg()">🗑️ Alles löschen</button></div>
+      <div class="col"><button class="act-nav" onclick="springFeld(-1)">⬅️</button></div>
+      <div class="col"><button class="act-nav" onclick="springFeld(1)">➡️</button></div>
+      <div class="col"><button class="act" onclick="allesWeg()">🗑️ Löschen</button></div>
     </div>
   </div>
 </div>
 <div class="cap">⚖️ 100 % kostenlos &amp; lizenzfrei – Alle Angaben ohne Gewähr | Läuft 100 % offline.</div>
 <script>
+// ==========================================
+// ARCHIV-DATEN: 28 ANLEITUNGEN (AM PC EDITIERBAR)
+// ==========================================
+const ANLEITUNGEN = [
+  {
+    nr: 1,
+    titel: "Umlagern Material (z. B. von Regal zu Regal / Allgemein)",
+    hinweis: "Immer Abhollagerplatz, Anlieferungslagerplatz und Material kontrollieren",
+    schritte: [
+      "Umlagern Lagerplatz tippen",
+      "Ladungsträger anschießen",
+      "✓",
+      "Neuen Lagerplatz anschießen oder eingeben",
+      "✓",
+      "Warten bis grüner Balken erscheint",
+      "Ladungsträger kontrollieren"
+    ]
+  },
+  {
+    nr: 2,
+    titel: "Umlagern mit Hinterlegter Arbeit",
+    hinweis: "Immer Abhollagerplatz, Anlieferungslagerplatz und Material kontrollieren",
+    schritte: [
+      "Rohmaterial alles abfragen",
+      "Reingehen ins Menü",
+      "Kontrollieren, „...“, mit Überspringen nachschauen ob noch mehr hinterlegt ist",
+      "Anschießen",
+      "✓",
+      "Fahne kommt, Einlagerungsplatz kontrollieren",
+      "✓",
+      "Fertig",
+      "Oder wenn große Mengen: Reingehen ins Menü → Kontrollieren → anschießen → ✓ → Achtung, entweder auf „Voll“ klicken oder immer weiterschießen und ✓ drücken bis „Fahne“ kommt"
+    ]
+  },
+  {
+    nr: 3,
+    titel: "Umlagern ohne Hinterlegte Arbeit (Geht z. Zt. nicht – Mit Nr. 6 machen)",
+    hinweis: "Immer Abhollagerplatz, Anlieferungslagerplatz und Material kontrollieren",
+    schritte: [
+      "Umlagern Lagerplatz tippen",
+      "Ladungsträger anschießen",
+      "Display tippen, eventuell korrigieren was wegkommt (z. B. wenn von 100 Teilen nur 20 wegkommen, „20“ eingeben für die Menge, die zur Bearbeitung in der Halle bleibt)",
+      "✓",
+      "Neuen Lagerplatz anschießen oder eingeben",
+      "✓",
+      "Warten bis grüner Balken erscheint",
+      "Ladungsträger kontrollieren"
+    ]
+  },
+  {
+    nr: 4,
+    titel: "GSI von IN Lagerplatz Umlagern",
+    hinweis: "Hinweis bei neuer hinterlegter Arbeit: Ins Display tippen und händisch umlagern, da Ladungsträger ja nicht mehr existiert. Immer Abhollagerplatz, Anlieferungslagerplatz und Material kontrollieren.",
+    schritte: [
+      "Normaler Ablauf: Lagerplatz anschießen",
+      "✓",
+      "Ladungsträger anschießen",
+      "Ins Fenster tippen, auf Stifte schauen",
+      "Korrigieren wenn nötig (Menge, die rausgefahren wird, muss drinstehen)",
+      "Zurück",
+      "✓",
+      "Neuen Lagerplatz anschießen, grünen Balken abwarten",
+      "Ladungsträger kontrollieren"
+    ]
+  },
+  {
+    nr: 5,
+    titel: "Umlagern / Verschieben Maschinenabbund zum Handabbund",
+    hinweis: "Auch anwenden, wenn mehrere verschiedene Ladungsträger auf einem sind.",
+    schritte: [
+      "Umlagern Lagerplatz tippen",
+      "Ladungsträger anschießen",
+      "✓",
+      "„...“ (Menü)",
+      "Ladungsträger verschieben",
+      "Neuen Lagerplatz anschießen",
+      "Warten bis grüner Balken erscheint"
+    ]
+  },
+  {
+    nr: 6,
+    titel: "Teilmenge umlagern (Ladungsträger bleibt gleich, weniger Menge)",
+    hinweis: "Wenn bei „Umlagern Lagerplatz“ nur eine Teilmenge umgelagert werden soll, funktioniert dies derzeit nur über die manuelle Eingabe der Ladungsträgernummer.",
+    schritte: [
+      "Gesamtmenge und den Lagerplatz notieren",
+      "Das Etikett nicht scannen → In das blaue Feld oben klicken",
+      "Ladungsträgernummer von Hand eingeben",
+      "Bestätigen",
+      "Ins große Anzeigefenster tippen, wo nur die Gesamtmenge alleine steht",
+      "Wert eingeben, der wegkommt",
+      "Eingabe bestätigen (evtl. 2× bestätigen)",
+      "Lagerplatz für wegkommenden Bestand auswählen und buchen",
+      "Verbliebenen Bestand und alten Lagerplatz kontrollieren (Vorteil: Restmenge bleibt auf ursprünglichem LT, keine erneute GS1-Umlagerung nötig)"
+    ]
+  },
+  {
+    nr: 7,
+    titel: "Teilmengen ändern / Ladungsträger teilen, Reservieren & neuer LT",
+    hinweis: "Wenn ein Paket geteilt werden soll (z. B. ein Teil „Verfügbar“ und ein Teil für ein Projekt reserviert), muss ein neuer Ladungsträger erstellt werden.",
+    schritte: [
+      "Lager → Drucken → Umlagern, neuer LT + Druck auswählen",
+      "In das blaue Feld oben klicken",
+      "Ladungsträgernummer von Hand eingeben",
+      "Eingabe bestätigen",
+      "In das Feld mit der Menge klicken",
+      "Gewünschte Menge eingeben",
+      "Menge bestätigen, Bestandsstatus überprüfen und ggf. ändern",
+      "Neues Etikett am Drucker holen",
+      "Ladungsträgerabfrage durchführen",
+      "Angaben kontrollieren",
+      "Neues Etikett am richtigen Paket anbringen"
+    ]
+  },
+  {
+    nr: 8,
+    titel: "Bestandsstatus auf „Verfügbar“ ändern",
+    hinweis: "Hinweis: Wenn auf Nummer Bauvorhaben geändert werden soll, Nummer vorher suchen.",
+    schritte: [
+      "Bestandsstatus ändern",
+      "Ladungsträger anschießen",
+      "✓, Bestandsstatus wird auf „Verfügbar“ geändert"
+    ]
+  },
+  {
+    nr: 9,
+    titel: "Mehrere Ladungsträger auf einen Ladungsträger buchen",
+    hinweis: "",
+    schritte: [
+      "Umlagern Lagerplatz",
+      "Ladungsträger anschießen, eventuell kontrollieren mit ✓",
+      "Dann einen zum Schluss gültigen Ladungsträger anschießen und wieder von vorne mit dem nächsten beginnen",
+      "Am Ende Ladungsträger kontrollieren"
+    ]
+  },
+  {
+    nr: 10,
+    titel: "Ladungsträger Neu Drucken mit MDE-Gerät (Langer Weg)",
+    hinweis: "Werte, wenn sie nicht passen, können nur vom Büro geändert werden.",
+    schritte: [
+      "Drucken",
+      "Umlagern neuer LT + Druck",
+      "Ladungsträgernummer mit Hand eingeben",
+      "Enter",
+      "✓",
+      "✓",
+      "Lagerplatz anschießen oder von Hand eingeben",
+      "Enter",
+      "✓"
+    ]
+  },
+  {
+    nr: 11,
+    titel: "Ladungsträger Neu Drucken mit MDE-Gerät (Kurzer Weg)",
+    hinweis: "",
+    schritte: [
+      "Drucken",
+      "Etikett erneut drucken",
+      "Alte Nummer aus Anzeige löschen",
+      "Neue Nummer mit Hand und Enter eingeben oder Ladungsträger anschießen",
+      "✓"
+    ]
+  },
+  {
+    nr: 12,
+    titel: "Ladungsträger-Etikette mit PA-Nummer nachdrucken am PC",
+    hinweis: "",
+    schritte: [
+      "Produktionssteuerung",
+      "Regulierung",
+      "Fertigmeldung",
+      "Spalte Produktion",
+      "Die PA-Nr. eintragen",
+      "Markieren",
+      "Option",
+      "Drucken Produktionserfassungstabelle",
+      "Drucker wählen",
+      "OK"
+    ]
+  },
+  {
+    nr: 13,
+    titel: "Zusätzliche Ladungsträger drucken mit PC",
+    hinweis: "",
+    schritte: [
+      "Linke Seitenleiste auf Ladungsträger klicken",
+      "Bei Ladungsträger: Ladungsträgernummer eingeben",
+      "Blau markieren oder Haken davor setzen",
+      "Auf „Optionen“ klicken",
+      "Drucken Ladungsträger",
+      "Label H2 Pressbelt auswählen (Drucker bestimmen)",
+      "O.K."
+    ]
+  },
+  {
+    nr: 14,
+    titel: "Gestartete Aufträge mit MDE-Gerät fertigmelden auf LT",
+    hinweis: "",
+    schritte: [
+      "Zuerst großen Zettel von Mappe anschießen",
+      "✓",
+      "Dann den dazugehörigen kleinen Ladungsträger, der beim Auftrag starten ausgedruckt wurde, anschießen",
+      "Warten bis grüner Balken kommt"
+    ]
+  },
+  {
+    nr: 15,
+    titel: "Aufträge Fertigmelden Roboter (PC)",
+    hinweis: "Oder mit MDE-Gerät einzeln auf einen Ladungsträger legen (siehe Nr. 9 „Mehrere Ladungsträger auf einen Ladungsträger buchen“).",
+    schritte: [
+      "Alle markieren, die fertig sind",
+      "Lagerplatz „Ro-out“ kontrollieren",
+      "Einen Ladungsträger auswählen, gesamte lange Nummer kopieren und bei den anderen Bauteilen einfügen",
+      "OK"
+    ]
+  },
+  {
+    nr: 16,
+    titel: "Aufträge am Roboter starten (PC)",
+    hinweis: "",
+    schritte: [
+      "Alle Produktionsaufträge",
+      "Standardansicht",
+      "Produktion RO / PP / UP / SW",
+      "Terminlisten-ID oder Projektkennung",
+      "Pool „entspricht genau“ z. B. Weeke",
+      "Alle markieren",
+      "Starten → Ladungsträger werden gedruckt"
+    ]
+  },
+  {
+    nr: 17,
+    titel: "Zusätzlicher Materialverbrauch, Verladematerial Holzbau",
+    hinweis: "Vorab merken, welche Menge benötigt wurde.",
+    schritte: [
+      "Produktion – zusätzlicher Materialverbrauch",
+      "QR-Code Baustelle scannen",
+      "Ladungsträger Material scannen",
+      "Menge von Hand eintragen (über roten Stift ganz oben)",
+      "Bestätigen",
+      "Auf drei Punkte klicken → „Vollständiges Kennzeichen“ auswählen",
+      "Auf drei Punkte klicken → Fertig"
+    ]
+  },
+  {
+    nr: 18,
+    titel: "Material Rohware suchen (z. B. K2)",
+    hinweis: "Immer Abhollagerplatz, Anlieferungslagerplatz und Material kontrollieren.",
+    schritte: [
+      "Anklicken",
+      "Kontrolle, ob richtiges Regal (wenn nicht: mit „...“ überspringen, bis richtiges Regal kommt)",
+      "Anklicken",
+      "Lagerplatz überschreiben",
+      "Vorschlag schlecht",
+      "Aktuellen, richtigen Lagerplatz scannen",
+      "Ladungsträger anschießen, überprüfen und wie gewohnt mit Umlagerungsprozess weitermachen"
+    ]
+  },
+  {
+    nr: 19,
+    titel: "Lagerplatz nach Umlagerung am PC kontrollieren",
+    hinweis: "",
+    schritte: [
+      "Linke Leiste: „Physischer verfügbarer Bestand“",
+      "„Chargennummer“ anklicken",
+      "PA-Nummer eingeben in Maske (die rechte PA-Nummer unter dem Barcode)",
+      "„Übernehmen“ klicken",
+      "Kontrollieren, ob neuer Lagerplatz stimmt"
+    ]
+  },
+  {
+    nr: 20,
+    titel: "Fehlermeldung: Lagerplatz = Chipnummer",
+    hinweis: "Immer den Anweisungen des MDE-Gerätes folgen.",
+    schritte: [
+      "Weg 1: Die darunter stehende AK-Nummer aufschreiben → Arbeit abschließen gehen → mit AK-Nummer fertig / richtig machen",
+      "Weg 2: Umlagern → Anschießen → Arbeit abschließen"
+    ]
+  },
+  {
+    nr: 21,
+    titel: "Inventur",
+    hinweis: "",
+    schritte: [
+      "Manuelle Platzinventur",
+      "Lagerplatz / Regalnummer scannen",
+      "Artikel / Barcode scannen",
+      "Richtige Menge eingeben (wenn nicht gleich mit Abfrage, zweimal eingeben)",
+      "Zwischendurch ✓",
+      "Wenn fertig und alles gut, kommt Meldung „Lagerplatz abgeschlossen“ (wenn nicht: auf „Fertigstellen“ gehen und bestätigen, bis „Arbeit abgeschlossen“ kommt)",
+      "Falls noch etwas offen ist: Auf „Fertigstellen“ gehen → „Ladungsträger oder Artikel“ hinzufügen → Artikel / Barcode scannen → bestätigen, bis Fertigmeldung kommt"
+    ]
+  },
+  {
+    nr: 22,
+    titel: "Inventurliste für Hallen drucken",
+    hinweis: "",
+    schritte: [
+      "Physisch verfügbarer Bestand → Lagerplatz → „ist eins von“ auswählen",
+      "Z. B. „H1“ in Maske schreiben und „V“ in Maske daneben drücken",
+      "Lagerplätze auswählen (z. B. H1, H1-in, H1-out) → „Übernehmen“ drücken",
+      "Irgendwo in Liste Rechtsklick machen → „Alle Zeilen exportieren“ → „Herunterladen“ → „Datei herunterladen“",
+      "Datei öffnen (Spaltenabstand durch Doppelklick veränderbar)",
+      "Drucken auf „Alles auf eine Seite“ einstellen, Blattgröße DIN A4 oder DIN A3 auswählen, Blattseite einrichten und drucken"
+    ]
+  },
+  {
+    nr: 23,
+    titel: "Pakete herausfinden, wo sie hingelagert wurden nach Maschinenabbund",
+    hinweis: "",
+    schritte: [
+      "1. Ladungsträger eingeben: Bereich für Ladungsträger öffnen, Nummer eingeben mit „entspricht genau“ sowie „übernehmen“",
+      "2. Buchungen aufrufen: Auf obere Zeile bzw. Reiter „Buchungen“ klicken",
+      "3. Position kopieren: Bei der Variante entsprechende Zeile / Position auswählen und kopieren",
+      "4. Zu „Physisch verfügbaren Bestand“ wechseln",
+      "5. Variante einfügen („entspricht genau“) und auf „übernehmen“ klicken → Aktueller Lagerplatz wird angezeigt"
+    ]
+  },
+  {
+    nr: 24,
+    titel: "Ladungsträger herausfinden & neu erstellen vom IN-Lagerplatz",
+    hinweis: "Ausgangssituation: LT nicht mehr vorhanden, weil Material in einem IN-Lagerplatz ist. Am besten am PC machen (am MDE-Gerät aufwendiger).",
+    schritte: [
+      "Schritt 1: Restmaterial ausbuchen",
+      "Schritt 2: Umlagern neuer LT + Druck",
+      "Schritt 3: Aktuellen IN-Lagerplatz anschießen",
+      "Schritt 4: Daten der Reihe nach eingeben (Artikelnummer, Produktname, Variante, Größe, Farbe, Stil, Chargennummer usw. wenn verfügbar)",
+      "Schritt 5: Maske mit Ausgangsmenge öffnen, auf neuen Bestand ändern, evtl. Lagerort ändern, evtl. mehrmals bestätigen",
+      "Schritt 6: Abschluss Drucken → Es wird ein neuer Ladungsträger erstellt"
+    ]
+  },
+  {
+    nr: 25,
+    titel: "QR-Code-Generator (QR-Code im Internet anzeigen lassen)",
+    hinweis: "",
+    schritte: [
+      "1. Ladungsträgernummer mit Rechtsklick aus dem System kopieren",
+      "2. Neue Internetseite öffnen, „qr code generator“ suchen und Enter drücken",
+      "3. Website QR.io (https://qr.io) anwählen",
+      "4. Symbol / Option für „Text“ auswählen",
+      "5. Ladungsträgernummer in das Textfeld einfügen → QR-Code erscheint direkt auf dem Bildschirm"
+    ]
+  },
+  {
+    nr: 26,
+    titel: "Ladeliste auf Buchungen kontrollieren",
+    hinweis: "",
+    schritte: [
+      "Module → Transportverwaltung → Workbench für ausgehende Ladungsplanung",
+      "Bei „Versendet und Empfangen“ Häkchen löschen",
+      "Ladungskennung klicken → „beinhaltet“ auswählen",
+      "Genaue Nummer oder die ersten Ziffern zur Suche eingeben → „übernehmen“ klicken",
+      "Ladungsnummer (LD-) klicken"
+    ]
+  },
+  {
+    nr: 27,
+    titel: "Ladungsträger auf Ladeliste von Mappe buchen",
+    hinweis: "Wahrscheinlich nicht Lieferschein. Hinweis: Wenn grauer Balken kommt („Buchung nicht möglich“), mehrmals wiederholen oder ggf. eine Stunde warten, bis grüner Balken kommt (sonst Büro zur Hilfe ziehen). LT existiert nach Buchung nicht mehr.",
+    schritte: [
+      "Warenausgang",
+      "LKW beladen",
+      "Barcode auf Ladeliste scannen",
+      "Ladungsträger scannen"
+    ]
+  },
+  {
+    nr: 28,
+    titel: "Warenannahme",
+    hinweis: "Besonders sauber, genau und konzentriert arbeiten – Fehler führen bei den nachfolgenden Buchungen zu erheblichen Problemen.",
+    schritte: [
+      "LKW kommt an: Der LKW trifft bei der Warenannahme ein",
+      "BV feststellen: Der Pförtner stellt fest, zu welchem BV die Lieferung gehört",
+      "Abladeplatz festlegen: Der Staplerfahrer entscheidet, wo abgeladen und in welches Regal eingelagert wird",
+      "Ware möglichst zusammen einlagern: Ware eines LKW möglichst im gleichen Regal einlagern (erleichtert Buchung durch Pförtner)",
+      "Nach BV trennen: Ware möglichst nach BV trennen",
+      "Ware kontrollierbar einlagern: Pakete so einlagern, dass sie sauber und vollständig kontrolliert werden können",
+      "Ware mit Lieferschein vergleichen: Erst wenn alles übereinstimmt, wird gebucht. Staplerfahrer teilt Pförtner Material, Menge und Lagerplatz mit",
+      "Etiketten erstellen: Pförtner erstellt benötigte Etiketten und bringt sie ordentlich auf den Informationszetteln an",
+      "Lieferscheine unterschreiben: Staplerfahrer unterschreibt Lieferscheine dreimal und holt Etiketten ab",
+      "Etiketten anbringen: Etiketten und Informationszettel sauber, richtig und gut lesbar an den Paketen anbringen",
+      "Pakete ggf. später hochlagern: Wenn Zeit ist, in höhere Regalplätze einlagern, damit untere zwei Reihen für weiteren LKW derselben Baustelle frei bleiben",
+      "Kontrollbuchung: Lieferscheine für die zweite Buchung bzw. Kontrollbuchung zu Dominik (oder Vertretung Einkauf) bringen – erst danach darf die Ware weiterverarbeitet werden"
+    ]
+  }
+];
+// ==========================================
+// ARCHIV-DATEN: 4 ORDNER & 68 LAGERPLÄTZE (AM PC EDITIERBAR)
+// ==========================================
+const QR_ORDNER = [
+  {
+    id: "gelb",
+    name: "🟡 Gelb – Handabbund",
+    css: "ord-gelb",
+    eintraege: [
+      { code: "H1-IN", info: "Eingangslagerplatz" },
+      { code: "H1-OUT", info: "Ausgangslagerplatz" },
+      { code: "H2-N-IN", info: "Eingangslagerplatz" },
+      { code: "H2-N-OUT", info: "Ausgangslagerplatz" },
+      { code: "H2-S-IN", info: "Eingangslagerplatz" },
+      { code: "H2-S-OUT", info: "Ausgangslagerplatz" },
+      { code: "H3-IN", info: "Eingangslagerplatz" },
+      { code: "H3-OUT", info: "Ausgangslagerplatz" },
+      { code: "H3-SCH-IN", info: "Eingangslagerplatz" },
+      { code: "H3-SCH-OUT", info: "Ausgangslagerplatz" },
+      { code: "H8-W-IN", info: "Eingangslagerplatz" },
+      { code: "H8-W-OUT", info: "Ausgangslagerplatz" },
+      { code: "H8-M/W-IN", info: "Eingangslagerplatz" },
+      { code: "H8-M/W-OUT", info: "Ausgangslagerplatz" },
+      { code: "H8-M/O-IN", info: "Eingangslagerplatz" },
+      { code: "H8-M/O-OUT", info: "Ausgangslagerplatz" },
+      { code: "H8-O-IN", info: "Eingangslagerplatz" },
+      { code: "H8-O-OUT", info: "Ausgangslagerplatz" },
+      { code: "KD-IN", info: "Kesseldruck Eingangslagerplatz" },
+      { code: "KD-OUT", info: "Kesseldruck Ausgangslagerplatz" }
+    ]
+  },
+  {
+    id: "gruen",
+    name: "🟢 Grün – Maschinenabbund",
+    css: "ord-gruen",
+    eintraege: [
+      { code: "K2-IN", info: "K2 Eingangslagerplatz" },
+      { code: "K2-OUT", info: "K2 Ausgangslagerplatz" },
+      { code: "KA-IN", info: "Keilzinkenanl. Eingangslagerplatz" },
+      { code: "PB-IN", info: "PBA Eingangslagerplatz" },
+      { code: "PB-OUT", info: "PBA Ausgangslagerplatz" },
+      { code: "RP-IN", info: "Rippenpresse Eingangslagerplatz" },
+      { code: "RP-OUT", info: "Rippenpresse Ausgangslagerplatz" },
+      { code: "RO-IN", info: "Roboter Eingangslagerplatz" },
+      { code: "RO-OUT", info: "Roboter Ausgangslagerplatz" },
+      { code: "SW-IN", info: "Schmetterlingsw. Eingangslagerplatz" },
+      { code: "SW-OUT", info: "Schmetterlingsw. Ausgangslagerplatz" },
+      { code: "VV-IN", info: "Verleimung Eingangslagerplatz" },
+      { code: "WE-IN", info: "Weeke Eingangslagerplatz" },
+      { code: "WE-OUT", info: "Weeke Ausgangslagerplatz" },
+      { code: "WP-IN", info: "Winkelstuhlpresse Eingangslagerplatz" },
+      { code: "WP-OUT", info: "Winkelstuhlpresse Ausgangslagerplatz" }
+    ]
+  },
+  {
+    id: "weiss_aussen",
+    name: "⚪ Weiß – Außenlager",
+    css: "ord-weiss1",
+    eintraege: [
+      { code: "A1", info: "Außenlager" },
+      { code: "F1", info: "Außenlager" },
+      { code: "F2", info: "Außenlager" },
+      { code: "F3", info: "Außenlager" },
+      { code: "H0.B1.1", info: "Außenlager" },
+      { code: "H0.B1.2", info: "Außenlager" },
+      { code: "H0.B1.3", info: "Außenlager" },
+      { code: "H0.B1.4", info: "Außenlager" },
+      { code: "H0.B1.5", info: "Außenlager" },
+      { code: "H0.B1.6", info: "Außenlager" },
+      { code: "H0.B1.7", info: "Außenlager" },
+      { code: "H0.B1.8", info: "Außenlager" },
+      { code: "H0.B1.9", info: "Außenlager" },
+      { code: "H0.B2", info: "Außenlager" },
+      { code: "H0.B3.1", info: "Außenlager" },
+      { code: "H0.B3.2", info: "Außenlager" },
+      { code: "H0.B3.3", info: "Außenlager" },
+      { code: "H0.B3.4", info: "Außenlager" },
+      { code: "H0.B4", info: "Außenlager" }
+    ]
+  },
+  {
+    id: "weiss_hallen",
+    name: "🏢 Weiß – Hallen",
+    css: "ord-weiss2",
+    eintraege: [
+      { code: "H1", info: "Lager" },
+      { code: "H2-N", info: "Lager" },
+      { code: "H2-S", info: "Lager" },
+      { code: "H3", info: "Lager" },
+      { code: "H3-SCH", info: "Lager" },
+      { code: "H4-N", info: "Lager" },
+      { code: "H4-S", info: "Lager" },
+      { code: "H7", info: "Lager" },
+      { code: "H8-W", info: "Lager" },
+      { code: "H8-M/W", info: "Lager" },
+      { code: "H8-M/O", info: "Lager" },
+      { code: "H8-O", info: "Lager" },
+      { code: "TK", info: "Trockenkammer" }
+    ]
+  }
+];
+
+// ==========================================
+// DATA-MATRIX GENERATOR (ECC 200 - 100% OFFLINE)
+// ==========================================
+function zeichneDataMatrix(canvas, text) {
+  const SIZES = [
+    [10,10,3,5],[12,12,5,7],[14,14,8,10],[16,16,12,12],[18,18,18,14],[20,20,22,18],[22,22,30,20],[24,24,36,24]
+  ];
+  let cw = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c >= 48 && c <= 57 && i + 1 < text.length && text.charCodeAt(i+1) >= 48 && text.charCodeAt(i+1) <= 57) {
+      cw.push(130 + (c - 48) * 10 + (text.charCodeAt(i+1) - 48));
+      i++;
+    } else {
+      cw.push(c + 1);
+    }
+  }
+  const sz = SIZES.find(s => s[2] >= cw.length);
+  if (!sz) return;
+  const [rows, cols, dataCap, eccCap] = sz;
+  if (cw.length < dataCap) {
+    cw.push(129);
+    while (cw.length < dataCap) {
+      const r = ((149 * (cw.length + 1)) % 253) + 1;
+      cw.push((129 + r) > 254 ? (129 + r - 254) : (129 + r));
+    }
+  }
+  // Reed-Solomon GF(256) poly 301
+  const exp = new Array(512), log = new Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    exp[i] = x; log[x] = i;
+    x <<= 1; if (x & 256) x ^= 301;
+  }
+  for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : exp[log[a] + log[b]];
+  let poly = new Array(eccCap + 1).fill(0); poly[0] = 1;
+  for (let i = 1; i <= eccCap; i++) {
+    for (let j = i; j > 0; j--) poly[j] = poly[j - 1] ^ gfMul(poly[j], exp[i]);
+    poly[0] = gfMul(poly[0], exp[i]);
+  }
+  let ecc = new Array(eccCap).fill(0);
+  for (let i = 0; i < dataCap; i++) {
+    const k = ecc[eccCap - 1] ^ cw[i];
+    for (let j = eccCap - 1; j > 0; j--) ecc[j] = ecc[j - 1] ^ gfMul(poly[j], k);
+    ecc[0] = gfMul(poly[0], k);
+  }
+  for (let i = eccCap - 1; i >= 0; i--) cw.push(ecc[i]);
+
+  // ECC 200 Placement Matrix
+  const mr = rows - 2, mc = cols - 2;
+  const mat = Array.from({ length: mr }, () => new Array(mc).fill(-1));
+  const setBit = (r, c, v) => {
+    if (r < 0) { r += mr; c += 4 - ((mr + 4) % 8); }
+    if (c < 0) { c += mc; r += 4 - ((mc + 4) % 8); }
+    mat[r][c] = v;
+  };
+  const utah = (r, c, byte) => {
+    const pos = [[r-2,c-2],[r-2,c-1],[r-1,c-2],[r-1,c-1],[r-1,c],[r,c-2],[r,c-1],[r,c]];
+    pos.forEach((p, b) => setBit(p[0], p[1], (byte >> (7 - b)) & 1));
+  };
+  let r = 4, c = 0, idx = 0;
+  do {
+    if (r === mr && c === 0) {
+      [[mr-1,0],[mr-1,1],[mr-1,2],[0,mc-2],[0,mc-1],[1,mc-1],[2,mc-1],[3,mc-1]].forEach((p,b)=>setBit(p[0],p[1],(cw[idx]>>(7-b))&1)); idx++;
+    } else if (r === mr - 2 && c === 0 && (mc % 4)) {
+      [[mr-3,0],[mr-2,0],[mr-1,0],[0,mc-4],[0,mc-3],[0,mc-2],[0,mc-1],[1,mc-1]].forEach((p,b)=>setBit(p[0],p[1],(cw[idx]>>(7-b))&1)); idx++;
+    } else if (r === mr - 2 && c === 0 && (mc % 8 === 4)) {
+      [[mr-3,0],[mr-2,0],[mr-1,0],[0,mc-2],[0,mc-1],[1,mc-1],[2,mc-1],[3,mc-1]].forEach((p,b)=>setBit(p[0],p[1],(cw[idx]>>(7-b))&1)); idx++;
+    } else if (r === mr + 4 && c === 2 && !(mc % 8)) {
+      [[mr-1,0],[mr-1,mc-1],[0,mc-3],[0,mc-2],[0,mc-1],[1,mc-3],[1,mc-2],[1,mc-1]].forEach((p,b)=>setBit(p[0],p[1],(cw[idx]>>(7-b))&1)); idx++;
+    }
+    do {
+      if (r < mr && c >= 0 && mat[r][c] < 0) { utah(r, c, cw[idx++]); }
+      r -= 2; c += 2;
+    } while (r >= 0 && c < mc);
+    r += 1; c += 3;
+    do {
+      if (r >= 0 && c < mc && mat[r][c] < 0) { utah(r, c, cw[idx++]); }
+      r += 2; c -= 2;
+    } while (r < mr && c >= 0);
+    r += 3; c += 1;
+  } while (r < mr || c < mc);
+  if (mat[mr - 1][mc - 1] < 0) { mat[mr - 1][mc - 1] = 1; mat[mr - 2][mc - 2] = 1; }
+
+  // Zeichnen inkl. Finder-Pattern + ruhiger Randzone
+  const pad = 2, totalR = rows + pad * 2, totalC = cols + pad * 2, scale = 16;
+  canvas.width = totalC * scale; canvas.height = totalR * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#000000";
+  for (let rr = 0; rr < rows; rr++) {
+    for (let cc = 0; cc < cols; cc++) {
+      let bit = 0;
+      if (rr === rows - 1 || cc === 0) bit = 1;
+      else if (rr === 0) bit = (cc % 2 === 0) ? 1 : 0;
+      else if (cc === cols - 1) bit = (rr % 2 === 1) ? 1 : 0;
+      else bit = mat[rr - 1][cc - 1] === 1 ? 1 : 0;
+      if (bit) ctx.fillRect((cc + pad) * scale, (rr + pad) * scale, scale, scale);
+    }
+  }
+}
+
+// ==========================================
+// ARCHIV STEUERUNG & NAVIGATION
+// ==========================================
+let archState = { mode: "", anlIdx: -1, ordIdx: -1, qrIdx: -1 };
+
+function wechselArchiv() {
+  const sel = document.getElementById("archivSel");
+  const val = sel.value;
+  if (!val) {
+    schliesseArchiv();
+    return;
+  }
+  sel.classList.add("arch-aktiv");
+  document.getElementById("rechnerWrap").style.display = "none";
+  document.getElementById("archivAnsicht").style.display = "flex";
+  if (val === "anleitungen") {
+    archState = { mode: "toc", anlIdx: -1, ordIdx: -1, qrIdx: -1 };
+  } else if (val === "qrcodes") {
+    archState = { mode: "folders", anlIdx: -1, ordIdx: -1, qrIdx: -1 };
+  }
+  renderArchiv();
+}
+
+function schliesseArchiv() {
+  const sel = document.getElementById("archivSel");
+  sel.value = "";
+  sel.classList.remove("arch-aktiv");
+  document.getElementById("archivAnsicht").style.display = "none";
+  document.getElementById("rechnerWrap").style.display = "flex";
+  markiere();
+}
+
+function archZurueck() {
+  if (archState.mode === "anl_detail") {
+    archState.mode = "toc";
+  } else if (archState.mode === "qr_scan") {
+    archState.mode = "qr_list";
+  } else if (archState.mode === "qr_list") {
+    archState.mode = "folders";
+  } else {
+    schliesseArchiv();
+    return;
+  }
+  renderArchiv();
+}
+
+function renderArchiv() {
+  const titleEl = document.getElementById("archTitle");
+  const backBtn = document.getElementById("archBackBtn");
+  const bodyEl = document.getElementById("archBody");
+  bodyEl.scrollTop = 0;
+
+  if (archState.mode === "toc") {
+    titleEl.innerText = "📖 Inhaltsverzeichnis";
+    backBtn.innerText = "⬅️ Rechner";
+    bodyEl.innerHTML = ANLEITUNGEN.map((a, idx) =>
+      `<button class="toc-btn" onclick="archState={mode:'anl_detail',anlIdx:${idx},ordIdx:-1,qrIdx:-1};renderArchiv()">
+        <span class="toc-nr">${a.nr}</span><span>${a.titel}</span>
+      </button>`
+    ).join("");
+  } else if (archState.mode === "anl_detail") {
+    const a = ANLEITUNGEN[archState.anlIdx];
+    titleEl.innerText = `Nr. ${a.nr}: ${a.titel}`;
+    backBtn.innerText = "⬅️ Übersicht";
+    const hinwHtml = a.hinweis ? `<div class="anl-hinweis">⚠️ ${a.hinweis}</div>` : "";
+    const listHtml = a.schritte.map(s => `<li>${s}</li>`).join("");
+    bodyEl.innerHTML = `<div class="anl-box">${hinwHtml}<ul>${listHtml}</ul></div>`;
+  } else if (archState.mode === "folders") {
+    titleEl.innerText = "📷 QR-Code Ordner";
+    backBtn.innerText = "⬅️ Rechner";
+    bodyEl.innerHTML = `<div class="ordner-grid">` + QR_ORDNER.map((o, idx) =>
+      `<button class="ordner-btn ${o.css}" onclick="archState={mode:'qr_list',anlIdx:-1,ordIdx:${idx},qrIdx:-1};renderArchiv()">
+        <span>${o.name}</span><span style="font-size:12px;font-weight:700;color:#334155">(${o.eintraege.length} Plätze)</span>
+      </button>`
+    ).join("") + `</div>`;
+  } else if (archState.mode === "qr_list") {
+    const o = QR_ORDNER[archState.ordIdx];
+    titleEl.innerText = o.name;
+    backBtn.innerText = "⬅️ Ordner";
+    bodyEl.innerHTML = `<div class="qr-grid">` + o.eintraege.map((e, idx) =>
+      `<button class="qr-item-btn" onclick="archState={mode:'qr_scan',anlIdx:-1,ordIdx:${archState.ordIdx},qrIdx:${idx}};renderArchiv()">
+        <span class="qr-code-txt">${e.code}</span>
+        <span class="qr-info-txt">${e.info}</span>
+      </button>`
+    ).join("") + `</div>`;
+  } else if (archState.mode === "qr_scan") {
+    const o = QR_ORDNER[archState.ordIdx];
+    const e = o.eintraege[archState.qrIdx];
+    titleEl.innerText = `${o.name}`;
+    backBtn.innerText = "⬅️ Zurück";
+    bodyEl.innerHTML = `<div class="qr-scan-view">
+      <div class="qr-scan-sub">${e.info}</div>
+      <div class="qr-scan-main">${e.code}</div>
+      <div class="qr-canvas-wrap"><canvas id="dmCanvas"></canvas></div>
+    </div>`;
+    setTimeout(() => {
+      const cv = document.getElementById("dmCanvas");
+      if (cv) zeichneDataMatrix(cv, e.code);
+    }, 10);
+  }
+}
+
+// ==========================================
+// RECHENLOGIK & EINGABESTEUERUNG
+// ==========================================
 let werte = {
   b:"", h:"", l:"", s:"", z3:"", ws3:"",
   pb:"", pl:"", ps:"", z2:"", ws2:"",
@@ -138,6 +872,7 @@ let aktiv = "b", neu = true;
 let balkenListe = [];
 let stapelTab = "liste";
 let palTyp = "euro";
+
 function bauFelder() {
   const art = document.getElementById("art").value;
   const dirCol = document.getElementById("dirCol");
@@ -145,7 +880,7 @@ function bauFelder() {
   const stpBer = document.getElementById("stapelBereich");
 
   if (art === "stapel") {
-    dirCol.innerHTML = `<select id="zielBreite" onchange="rechne()"><option value="1000">🎯 Richtwert: 1000 mm</option><option value="1100">🎯 Richtwert: 1100 mm</option><option value="900">🎯 Richtwert: 900 mm</option></select>`;
+    dirCol.innerHTML = `<select id="zielBreite" onchange="if(document.getElementById('archivSel').value)schliesseArchiv();rechne()"><option value="1000">🎯 1000 mm</option><option value="1100">🎯 1100 mm</option><option value="900">🎯 900 mm</option></select>`;
     stdErg.style.display = "none";
     stpBer.style.display = "flex";
     document.getElementById("felder").innerHTML = `
@@ -162,7 +897,7 @@ function bauFelder() {
   }
 
   if (art === "euro") {
-    dirCol.innerHTML = `<select id="palSel" onchange="palTyp=this.value;rechne()"><option value="euro" ${palTyp==='euro'?'selected':''}>🇪🇺 Europal. (1200×800)</option><option value="ind" ${palTyp==='ind'?'selected':''}>🏭 Industrie (1200×1000)</option></select>`;
+    dirCol.innerHTML = `<select id="palSel" onchange="palTyp=this.value;if(document.getElementById('archivSel').value)schliesseArchiv();rechne()"><option value="euro" ${palTyp==='euro'?'selected':''}>🇪🇺 Europal.</option><option value="ind" ${palTyp==='ind'?'selected':''}>🏭 Industrie</option></select>`;
     stdErg.style.display = "flex";
     stpBer.style.display = "none";
     document.getElementById("felder").innerHTML = `
@@ -236,6 +971,7 @@ function feld(lbl, k, farbe) {
 }
 function setzeAktiv(k) { aktiv = k; neu = true; markiere(); }
 function springFeld(schritt) {
+  if (document.getElementById("archivSel").value) return;
   const felder = Array.from(document.querySelectorAll("#felder input"));
   if (felder.length === 0) return;
   const idx = felder.findIndex(el => el.id === "in_" + aktiv);
@@ -248,6 +984,7 @@ function markiere() {
   if (el) el.classList.add("aktiv");
 }
 function tipp(t) {
+  if (document.getElementById("archivSel").value) schliesseArchiv();
   if (t === "del") {
     werte[aktiv] = werte[aktiv].slice(0, -1);
     neu = false;
@@ -264,9 +1001,19 @@ function tipp(t) {
   if (el) el.value = werte[aktiv];
   if (document.getElementById("art").value !== "stapel") rechne();
 }
-function wechselArt() { neu = true; bauFelder(); }
-function wechselDir() { ["s","z3","ws3","ps","z2","ws2","ls","z1","ws1","pkh","pks","wsp"].forEach(k => werte[k]=""); neu = true; bauFelder(); }
+function wechselArt() {
+  if (document.getElementById("archivSel").value) schliesseArchiv();
+  neu = true;
+  bauFelder();
+}
+function wechselDir() {
+  if (document.getElementById("archivSel").value) schliesseArchiv();
+  ["s","z3","ws3","ps","z2","ws2","ls","z1","ws1","pkh","pks","wsp"].forEach(k => werte[k]="");
+  neu = true;
+  bauFelder();
+}
 function allesWeg() {
+  if (document.getElementById("archivSel").value) schliesseArchiv();
   Object.keys(werte).forEach(k => werte[k]="");
   balkenListe = [];
   stapelTab = "liste";
@@ -440,7 +1187,7 @@ function rechne() {
     else { ges = num("pks"); lagen = lage > 0 ? ges / lage : 0; }
     const weg = num("wsp");
     const rest = Math.max(0, ges - weg);
-    document.getElementById("z1").innerText = `Gesamt: ${fStk(ges)} Stk. | ${fDe(lagen)} Lagen (à ${fStk(lage)} Stk.)`;
+    document.getElementById("z1").innerText = `Gesamt: ${fStk(ges)} Stk. | ${fStk(lagen)} Lagen (à ${fStk(lage)} Stk.)`;
     document.getElementById("z2").innerText = `Kommt weg: − ${fStk(weg)} Stk.`;
     document.getElementById("z3").innerText = `Rest: ${fStk(rest)} Stk.`;
     return;
@@ -469,4 +1216,3 @@ bauFelder();
 </script>
 </body>
 </html>
-
