@@ -148,7 +148,13 @@
       </div>
       <div id="stapelBereich" style="display:none; flex:1; flex-direction:column; min-height:0"></div>
     </div>
-    <div id="archivAnsicht"></div>
+    <div id="archivAnsicht">
+      <div class="arch-head">
+        <div class="arch-title" id="archTitle">Inhaltsverzeichnis</div>
+        <button class="arch-back" id="archBackBtn" onclick="archZurueck()">⬅️ Rechner</button>
+      </div>
+      <div class="arch-scroll" id="archBody"></div>
+    </div>
   </div>
   <div class="pad" id="padBereich">
     <div class="row"><div class="col"><button onclick="tipp('7')">7</button></div><div class="col"><button onclick="tipp('8')">8</button></div><div class="col"><button onclick="tipp('9')">9</button></div></div>
@@ -769,6 +775,7 @@ function wechselArchiv() {
   }
   sel.classList.add("arch-aktiv");
   document.getElementById("rechnerWrap").style.display = "none";
+  document.getElementById("padBereich").style.display = "none";
   document.getElementById("archivAnsicht").style.display = "flex";
   if (val === "anleitungen") {
     archState = { mode: "toc", anlIdx: -1, ordIdx: -1, qrIdx: -1 };
@@ -784,6 +791,7 @@ function schliesseArchiv() {
   sel.classList.remove("arch-aktiv");
   document.getElementById("archivAnsicht").style.display = "none";
   document.getElementById("rechnerWrap").style.display = "flex";
+  document.getElementById("padBereich").style.display = "flex";
   markiere();
 }
 
