@@ -764,7 +764,9 @@ function zeichneDataMatrix(canvas, text) {
 // ==========================================
 // ARCHIV STEUERUNG & NAVIGATION
 // ==========================================
-let archState = { mode: "", anlIdx: -1, ordIdx: -1, qrIdx: -1 };
+let anlState = { mode: "toc", anlIdx: -1 };
+let qrState = { mode: "folders", ordIdx: -1, qrIdx: -1 };
+let aktiverArchTab = "";
 
 function wechselArchiv() {
   const sel = document.getElementById("archivSel");
@@ -773,21 +775,18 @@ function wechselArchiv() {
     schliesseArchiv();
     return;
   }
+  aktiverArchTab = val;
   sel.classList.add("arch-aktiv");
   document.getElementById("rechnerWrap").style.display = "none";
   document.getElementById("padBereich").style.display = "none";
   document.getElementById("archivAnsicht").style.display = "flex";
-  if (val === "anleitungen") {
-    archState = { mode: "toc", anlIdx: -1, ordIdx: -1, qrIdx: -1 };
-  } else if (val === "qrcodes") {
-    archState = { mode: "folders", anlIdx: -1, ordIdx: -1, qrIdx: -1 };
-  }
   renderArchiv();
 }
 
 function schliesseArchiv() {
   const sel = document.getElementById("archivSel");
   sel.value = "";
+  aktiverArchTab = "";
   sel.classList.remove("arch-aktiv");
   document.getElementById("archivAnsicht").style.display = "none";
   document.getElementById("rechnerWrap").style.display = "flex";
@@ -796,15 +795,22 @@ function schliesseArchiv() {
 }
 
 function archZurueck() {
-  if (archState.mode === "anl_detail") {
-    archState.mode = "toc";
-  } else if (archState.mode === "qr_scan") {
-    archState.mode = "qr_list";
-  } else if (archState.mode === "qr_list") {
-    archState.mode = "folders";
-  } else {
-    schliesseArchiv();
-    return;
+  if (aktiverArchTab === "anleitungen") {
+    if (anlState.mode === "anl_detail") {
+      anlState.mode = "toc";
+    } else {
+      schliesseArchiv();
+      return;
+    }
+  } else if (aktiverArchTab === "qrcodes") {
+    if (qrState.mode === "qr_scan") {
+      qrState.mode = "qr_list";
+    } else if (qrState.mode === "qr_list") {
+      qrState.mode = "folders";
+    } else {
+      schliesseArchiv();
+      return;
+    }
   }
   renderArchiv();
 }
@@ -815,53 +821,57 @@ function renderArchiv() {
   const bodyEl = document.getElementById("archBody");
   bodyEl.scrollTop = 0;
 
-  if (archState.mode === "toc") {
-    titleEl.innerText = "📖 Inhaltsverzeichnis";
-    backBtn.innerText = "⬅️ Rechner";
-    bodyEl.innerHTML = ANLEITUNGEN.map((a, idx) =>
-      `<button class="toc-btn" onclick="archState={mode:'anl_detail',anlIdx:${idx},ordIdx:-1,qrIdx:-1};renderArchiv()">
-        <span class="toc-nr">${a.nr}</span><span>${a.titel}</span>
-      </button>`
-    ).join("");
-  } else if (archState.mode === "anl_detail") {
-    const a = ANLEITUNGEN[archState.anlIdx];
-    titleEl.innerText = `Nr. ${a.nr}: ${a.titel}`;
-    backBtn.innerText = "⬅️ Übersicht";
-    const hinwHtml = a.hinweis ? `<div class="anl-hinweis">⚠️ ${a.hinweis}</div>` : "";
-    const listHtml = a.schritte.map(s => `<li>${s}</li>`).join("");
-    bodyEl.innerHTML = `<div class="anl-box">${hinwHtml}<ul>${listHtml}</ul></div>`;
-  } else if (archState.mode === "folders") {
-    titleEl.innerText = "📷 QR-Code Ordner";
-    backBtn.innerText = "⬅️ Rechner";
-    bodyEl.innerHTML = `<div class="ordner-grid">` + QR_ORDNER.map((o, idx) =>
-      `<button class="ordner-btn ${o.css}" onclick="archState={mode:'qr_list',anlIdx:-1,ordIdx:${idx},qrIdx:-1};renderArchiv()">
-        <span>${o.name}</span><span style="font-size:12px;font-weight:700;color:#334155">(${o.eintraege.length} Plätze)</span>
-      </button>`
-    ).join("") + `</div>`;
-  } else if (archState.mode === "qr_list") {
-    const o = QR_ORDNER[archState.ordIdx];
-    titleEl.innerText = o.name;
-    backBtn.innerText = "⬅️ Ordner";
-    bodyEl.innerHTML = `<div class="qr-grid">` + o.eintraege.map((e, idx) =>
-      `<button class="qr-item-btn" onclick="archState={mode:'qr_scan',anlIdx:-1,ordIdx:${archState.ordIdx},qrIdx:${idx}};renderArchiv()">
-        <span class="qr-code-txt">${e.code}</span>
-        <span class="qr-info-txt">${e.info}</span>
-      </button>`
-    ).join("") + `</div>`;
-  } else if (archState.mode === "qr_scan") {
-    const o = QR_ORDNER[archState.ordIdx];
-    const e = o.eintraege[archState.qrIdx];
-    titleEl.innerText = `${o.name}`;
-    backBtn.innerText = "⬅️ Zurück";
-    bodyEl.innerHTML = `<div class="qr-scan-view">
-      <div class="qr-scan-sub">${e.info}</div>
-      <div class="qr-scan-main">${e.code}</div>
-      <div class="qr-canvas-wrap"><canvas id="dmCanvas"></canvas></div>
-    </div>`;
-    setTimeout(() => {
-      const cv = document.getElementById("dmCanvas");
-      if (cv) zeichneDataMatrix(cv, e.code);
-    }, 10);
+  if (aktiverArchTab === "anleitungen") {
+    if (anlState.mode === "toc") {
+      titleEl.innerText = "📖 Inhaltsverzeichnis";
+      backBtn.innerText = "⬅️ Rechner";
+      bodyEl.innerHTML = ANLEITUNGEN.map((a, idx) =>
+        `<button class="toc-btn" onclick="anlState={mode:'anl_detail',anlIdx:${idx}};renderArchiv()">
+          <span class="toc-nr">${a.nr}</span><span>${a.titel}</span>
+        </button>`
+      ).join("");
+    } else if (anlState.mode === "anl_detail") {
+      const a = ANLEITUNGEN[anlState.anlIdx];
+      titleEl.innerText = `Nr. ${a.nr}: ${a.titel}`;
+      backBtn.innerText = "⬅️ Übersicht";
+      const hinwHtml = a.hinweis ? `<div class="anl-hinweis">⚠️ ${a.hinweis}</div>` : "";
+      const listHtml = a.schritte.map(s => `<li>${s}</li>`).join("");
+      bodyEl.innerHTML = `<div class="anl-box">${hinwHtml}<ul>${listHtml}</ul></div>`;
+    }
+  } else if (aktiverArchTab === "qrcodes") {
+    if (qrState.mode === "folders") {
+      titleEl.innerText = "📷 QR-Code Ordner";
+      backBtn.innerText = "⬅️ Rechner";
+      bodyEl.innerHTML = `<div class="ordner-grid">` + QR_ORDNER.map((o, idx) =>
+        `<button class="ordner-btn ${o.css}" onclick="qrState={mode:'qr_list',ordIdx:${idx},qrIdx:-1};renderArchiv()">
+          <span>${o.name}</span><span style="font-size:12px;font-weight:700;color:#334155">(${o.eintraege.length} Plätze)</span>
+        </button>`
+      ).join("") + `</div>`;
+    } else if (qrState.mode === "qr_list") {
+      const o = QR_ORDNER[qrState.ordIdx];
+      titleEl.innerText = o.name;
+      backBtn.innerText = "⬅️ Ordner";
+      bodyEl.innerHTML = `<div class="qr-grid">` + o.eintraege.map((e, idx) =>
+        `<button class="qr-item-btn" onclick="qrState={mode:'qr_scan',ordIdx:${qrState.ordIdx},qrIdx:${idx}};renderArchiv()">
+          <span class="qr-code-txt">${e.code}</span>
+          <span class="qr-info-txt">${e.info}</span>
+        </button>`
+      ).join("") + `</div>`;
+    } else if (qrState.mode === "qr_scan") {
+      const o = QR_ORDNER[qrState.ordIdx];
+      const e = o.eintraege[qrState.qrIdx];
+      titleEl.innerText = `${o.name}`;
+      backBtn.innerText = "⬅️ Zurück";
+      bodyEl.innerHTML = `<div class="qr-scan-view">
+        <div class="qr-scan-sub">${e.info}</div>
+        <div class="qr-scan-main">${e.code}</div>
+        <div class="qr-canvas-wrap"><canvas id="dmCanvas"></canvas></div>
+      </div>`;
+      setTimeout(() => {
+        const cv = document.getElementById("dmCanvas");
+        if (cv) zeichneDataMatrix(cv, e.code);
+      }, 10);
+    }
   }
 }
 
